@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Toshkent Ixtisoslashtirilgan Akademik Litsey — O'quvchilar Portali</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        sage: {
+                            50: '#F2F5F0',
+                            100: '#E3EBE0',
+                            200: '#C7D7C2',
+                            400: '#6BA37C',
+                            500: '#588E68',
+                            600: '#4A7C59',
+                            700: '#3B6548',
+                            800: '#2D4E38',
+                        },
+                        earth: {
+                            50: '#FDF8EA',
+                            100: '#F8EED3',
+                            500: '#C89B6E',
+                            700: '#9A6F44',
+                        },
+                        lightbg: '#FAF9F6',
+                        lightcard: '#FFFFFF',
+                        lighttint: '#F2F5F0',
+                        lightborder: '#E3E8E1',
+                        lightink: '#232C28',
+                        lightmuted: '#5A6861',
+                        darkbg: '#111614',
+                        darkcard: '#19201D',
+                        darktint: '#1E2723',
+                        darkborder: '#29342F',
+                        darkink: '#EDF2EF',
+                        darkmuted: '#9BA8A1',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html, body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+            transition: background-color 0.25s ease, color 0.25s ease;
+        }
+        h1, h2, h3, h4, .font-display {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        /* Relaxed Card Styling */
+        .calm-card {
+            border-radius: 1.25rem;
+            transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+        }
+        .calm-card:hover {
+            transform: translateY(-2px);
+        }
+
+        /* Smooth View & Tab Animations */
+        @keyframes relaxedFadeSlide {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .view-animate {
+            animation: relaxedFadeSlide 0.32s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .tab-animate {
+            animation: relaxedFadeSlide 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Internal Smooth Accordion Transition */
+        .accordion-body {
+            display: grid;
+            grid-template-rows: 0fr;
+            opacity: 0;
+            transition: grid-template-rows 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease, margin-top 0.3s ease;
+        }
+        .accordion-body.open {
+            grid-template-rows: 1fr;
+            opacity: 1;
+            margin-top: 1rem;
+        }
+        .accordion-inner {
+            overflow: hidden;
+        }
+
+        /* Right-Side Mobile Slide-In Drawer */
+        #mobile-drawer-overlay {
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+        #mobile-drawer-overlay.open {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        #mobile-drawer-panel {
+            transform: translateX(100%);
+            transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1);
+        }
+        #mobile-drawer-panel.open {
+            transform: translateX(0);
+        }
+
+        /* Custom Scrollbars */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-lightbg text-lightink dark:bg-darkbg dark:text-darkink selection:bg-sage-200 selection:text-sage-800">
+
+    <!-- ==================== 1. TOP HEADER BAR ==================== -->
+    <header class="sticky top-0 z-40 w-full bg-lightbg/95 dark:bg-darkbg/95 backdrop-blur-md border-b border-lightborder dark:border-darkborder">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+
+                <!-- LEFT: Clean Lyceum Emblem + Full Brand Title -->
+                <button onclick="navigateTo('home')" class="flex items-center gap-2.5 min-w-0 text-left focus:outline-none cursor-pointer group">
+                    <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-sage-600 dark:bg-sage-400 text-white dark:text-darkbg flex items-center justify-center shrink-0 shadow-xs group-hover:bg-sage-700 transition-colors">
+                        <i data-lucide="leaf" class="w-5 h-5"></i>
+                    </div>
+                    <div class="min-w-0">
+                        <span class="block font-display font-extrabold text-xs sm:text-sm lg:text-base tracking-tight truncate leading-tight">
+                            Toshkent Ixtisoslashtirilgan Akademik Litsey
+                        </span>
+                    </div>
+                </button>
+
+                <!-- CENTER / RIGHT (Desktop lg:): Uniform Horizontal Navigation Links -->
+                <nav class="hidden lg:flex items-center justify-center gap-1.5 xl:gap-2" aria-label="Asosiy menyu">
+                    <button onclick="navigateTo('home')" data-nav="home" data-i18n="navHome" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium transition-all whitespace-nowrap cursor-pointer">
+                        Bosh sahifa
+                    </button>
+                    <button onclick="navigateTo('about')" data-nav="about" data-i18n="navAbout" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium transition-all whitespace-nowrap cursor-pointer">
+                        Biz haqimizda
+                    </button>
+                    <button onclick="navigateTo('events')" data-nav="events" data-i18n="navEvents" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium transition-all whitespace-nowrap cursor-pointer">
+                        Tadbir va musobaqalar
+                    </button>
+                    <button onclick="navigateTo('library')" data-nav="library" data-i18n="navLibrary" class="nav-link px-3.5 py-2 rounded-xl text-sm font-medium transition-all whitespace-nowrap cursor-pointer">
+                        Kutubxona
+                    </button>
+                </nav>
+
+                <!-- RIGHT CLUSTER: Language Switcher + Single Theme Toggle + Mobile Menu Button -->
+                <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+
+                    <!-- 1. Language Switcher Button (O'Z / RU / EN) -->
+                    <div class="relative" id="lang-dropdown-wrapper">
+                        <button onclick="toggleLangMenu()" id="lang-btn" class="h-10 px-2.5 sm:px-3 rounded-xl bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder hover:border-sage-600 dark:hover:border-sage-400 text-xs font-bold flex items-center gap-1 transition-colors cursor-pointer" aria-label="Tilni tanlash">
+                            <i data-lucide="globe" class="w-3.5 h-3.5 text-sage-600 dark:text-sage-400"></i>
+                            <span id="current-lang-label">O'Z</span>
+                        </button>
+                        <div id="lang-menu" class="hidden absolute right-0 mt-2 w-36 rounded-2xl bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder shadow-xl py-1.5 z-50 tab-animate">
+                            <button onclick="setLanguage('uz')" data-lang-opt="uz" class="w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center justify-between hover:bg-lighttint dark:hover:bg-darktint transition-colors cursor-pointer">
+                                <span>O'zbekcha</span>
+                                <span class="text-[10px] font-bold text-sage-600 dark:text-sage-400">O'Z</span>
+                            </button>
+                            <button onclick="setLanguage('ru')" data-lang-opt="ru" class="w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center justify-between hover:bg-lighttint dark:hover:bg-darktint transition-colors cursor-pointer">
+                                <span>Русский</span>
+                                <span class="text-[10px] font-bold text-sage-600 dark:text-sage-400">RU</span>
+                            </button>
+                            <button onclick="setLanguage('en')" data-lang-opt="en" class="w-full px-3.5 py-2 text-left text-xs font-semibold flex items-center justify-between hover:bg-lighttint dark:hover:bg-darktint transition-colors cursor-pointer">
+                                <span>English</span>
+                                <span class="text-[10px] font-bold text-sage-600 dark:text-sage-400">EN</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 2. Single Light/Dark Theme Toggle Button -->
+                    <button onclick="toggleTheme()" id="theme-toggle-btn" class="w-10 h-10 rounded-xl bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder hover:border-sage-600 dark:hover:border-sage-400 flex items-center justify-center transition-colors cursor-pointer" aria-label="Mavzuni o'zgartirish">
+                        <i data-lucide="moon" id="theme-icon-moon" class="w-4 h-4 text-lightink dark:hidden"></i>
+                        <i data-lucide="sun" id="theme-icon-sun" class="w-4 h-4 text-earth-500 hidden dark:block"></i>
+                    </button>
+
+                    <!-- 3. Mobile Hamburger Menu Button (lg:hidden) -->
+                    <button onclick="openMobileDrawer()" class="lg:hidden w-10 h-10 rounded-xl bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder hover:border-sage-600 flex items-center justify-center transition-colors cursor-pointer" aria-label="Menyuni ochish">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== RIGHT-SIDE SLIDE-IN MOBILE DRAWER ==================== -->
+    <div id="mobile-drawer-overlay" onclick="closeMobileDrawer()" class="fixed inset-0 z-50 bg-black/45 backdrop-blur-xs lg:hidden"></div>
+    <aside id="mobile-drawer-panel" class="fixed top-0 right-0 bottom-0 z-50 w-[82%] max-w-[330px] bg-lightcard dark:bg-darkcard border-l border-lightborder dark:border-darkborder shadow-2xl flex flex-col justify-between lg:hidden" aria-label="Mobil menyu">
+        <div class="p-5 overflow-y-auto">
+            <!-- Drawer Top Header -->
+            <div class="flex items-center justify-between pb-4 mb-5 border-b border-lightborder dark:border-darkborder">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-sage-600 dark:bg-sage-400 text-white dark:text-darkbg flex items-center justify-center">
+                        <i data-lucide="leaf" class="w-4 h-4"></i>
+                    </div>
+                    <span class="font-display font-bold text-sm" data-i18n="menuTitle">Bo'limlar</span>
+                </div>
+                <button onclick="closeMobileDrawer()" class="w-10 h-10 rounded-xl bg-lighttint dark:bg-darktint flex items-center justify-center text-lightmuted dark:text-darkmuted hover:text-lightink dark:hover:text-darkink cursor-pointer" aria-label="Yopish">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Navigation Links (48px+ comfortable touch targets) -->
+            <nav class="space-y-2">
+                <button onclick="navigateTo('home'); closeMobileDrawer();" data-drawer-nav="home" class="drawer-nav-btn w-full min-h-[48px] flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer">
+                    <i data-lucide="home" class="w-4 h-4 text-sage-600 dark:text-sage-400"></i>
+                    <span data-i18n="navHome">Bosh sahifa</span>
+                </button>
+                <button onclick="navigateTo('about'); closeMobileDrawer();" data-drawer-nav="about" class="drawer-nav-btn w-full min-h-[48px] flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer">
+                    <i data-lucide="building-2" class="w-4 h-4 text-sage-600 dark:text-sage-400"></i>
+                    <span data-i18n="navAbout">Biz haqimizda</span>
+                </button>
+                <button onclick="navigateTo('events'); closeMobileDrawer();" data-drawer-nav="events" class="drawer-nav-btn w-full min-h-[48px] flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer">
+                    <i data-lucide="calendar-days" class="w-4 h-4 text-sage-600 dark:text-sage-400"></i>
+                    <span data-i18n="navEvents">Tadbir va musobaqalar</span>
+                </button>
+                <button onclick="navigateTo('library'); closeMobileDrawer();" data-drawer-nav="library" class="drawer-nav-btn w-full min-h-[48px] flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer">
+                    <i data-lucide="library" class="w-4 h-4 text-sage-600 dark:text-sage-400"></i>
+                    <span data-i18n="navLibrary">Kutubxona</span>
+                </button>
+            </nav>
+        </div>
+
+        <div class="p-5 border-t border-lightborder dark:border-darkborder text-xs text-lightmuted dark:text-darkmuted">
+            <p class="font-semibold text-lightink dark:text-darkink">Toshkent Ixtisoslashtirilgan Akademik Litsey</p>
+            <p class="mt-0.5">+998 (71) 234-56-78</p>
+        </div>
+    </aside>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-grow">
+
+        <!-- ==================== PAGE 1: BOSH SAHIFA (HOME) ==================== -->
+        <section id="view-home" class="page-view view-animate pt-5 sm:pt-8 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            
+            <!-- Full-Bleed Hero Banner with High-Contrast Dark Gradient Scrim -->
+            <div class="relative rounded-3xl overflow-hidden shadow-lg border border-lightborder dark:border-darkborder min-h-[340px] sm:min-h-[400px] lg:min-h-[430px] flex items-end">
+                <img 
+                    src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=1600&q=80" 
+                    alt="Toshkent Ixtisoslashtirilgan Akademik Litsey binosi" 
+                    onerror="this.src='https://placehold.co/1400x600/2D4E38/EDF2EF?text=Akademik+Litsey'"
+                    class="absolute inset-0 w-full h-full object-cover"
+                >
+                <!-- Crisp High-Contrast Dark Gradient Scrim -->
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0D1511]/95 via-[#0D1511]/65 to-[#0D1511]/25"></div>
+
+                <div class="relative z-10 w-full p-6 sm:p-10 lg:p-12 max-w-3xl">
+                    <h1 data-i18n="heroTitle" class="text-2xl sm:text-4xl lg:text-[42px] font-extrabold text-white tracking-tight leading-[1.18] mb-3.5">
+                        Ilm, intizom va hamjihatlik makoni
+                    </h1>
+                    <p data-i18n="heroSubtitle" class="text-sm sm:text-base text-white/90 leading-relaxed mb-7 max-w-xl">
+                        O'quvchilar uchun guruh natijalari, tadbirlar jadvali va elektron kutubxona portali.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                        <button onclick="navigateTo('about')" class="px-6 py-3.5 rounded-2xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold shadow-lg transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="compass" class="w-4 h-4"></i>
+                            <span data-i18n="heroBtnAbout">Litseyimiz bilan tanishish</span>
+                        </button>
+                        <button onclick="navigateTo('events')" class="px-6 py-3.5 rounded-2xl bg-white/95 hover:bg-white text-lightink text-sm font-semibold shadow-md transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
+                            <i data-lucide="calendar-days" class="w-4 h-4 text-sage-600"></i>
+                            <span data-i18n="heroBtnEvents">Yangilik va tadbirlar</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3 Clean Section Navigation Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5 mt-8">
+                <button onclick="navigateTo('about')" class="calm-card p-5 sm:p-6 text-left bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder hover:border-sage-600 dark:hover:border-sage-400 group cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-lighttint dark:bg-darktint text-sage-600 dark:text-sage-400 flex items-center justify-center mb-4 group-hover:bg-sage-600 group-hover:text-white transition-colors">
+                            <i data-lucide="building-2" class="w-5 h-5"></i>
+                        </div>
+                        <h3 data-i18n="navAbout" class="font-bold text-base sm:text-lg">Biz haqimizda</h3>
+                        <p data-i18n="cardAboutDesc" class="text-xs sm:text-sm text-lightmuted dark:text-darkmuted mt-1.5 leading-relaxed">
+                            101–208 guruhlar, ustozlar tarkibi va faol o'quvchilar.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-lightborder dark:border-darkborder flex items-center justify-between text-xs font-semibold text-sage-600 dark:text-sage-400">
+                        <span data-i18n="openSection">Bo'limni ochish</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </button>
+
+                <button onclick="navigateTo('events')" class="calm-card p-5 sm:p-6 text-left bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder hover:border-sage-600 dark:hover:border-sage-400 group cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-lighttint dark:bg-darktint text-sage-600 dark:text-sage-400 flex items-center justify-center mb-4 group-hover:bg-sage-600 group-hover:text-white transition-colors">
+                            <i data-lucide="trophy" class="w-5 h-5"></i>
+                        </div>
+                        <h3 data-i18n="navEvents" class="font-bold text-base sm:text-lg">Tadbir va musobaqalar</h3>
+                        <p data-i18n="cardEventsDesc" class="text-xs sm:text-sm text-lightmuted dark:text-darkmuted mt-1.5 leading-relaxed">
+                            Kutilayotgan uchrashuvlar, olimpiadalar va natijalar.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-lightborder dark:border-darkborder flex items-center justify-between text-xs font-semibold text-sage-600 dark:text-sage-400">
+                        <span data-i18n="openSection">Bo'limni ochish</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </button>
+
+                <button onclick="navigateTo('library')" class="calm-card p-5 sm:p-6 text-left bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder hover:border-sage-600 dark:hover:border-sage-400 group cursor-pointer flex flex-col justify-between">
+                    <div>
+                        <div class="w-11 h-11 rounded-2xl bg-lighttint dark:bg-darktint text-sage-600 dark:text-sage-400 flex items-center justify-center mb-4 group-hover:bg-sage-600 group-hover:text-white transition-colors">
+                            <i data-lucide="library" class="w-5 h-5"></i>
+                        </div>
+                        <h3 data-i18n="navLibrary" class="font-bold text-base sm:text-lg">Kutubxona</h3>
+                        <p data-i18n="cardLibraryDesc" class="text-xs sm:text-sm text-lightmuted dark:text-darkmuted mt-1.5 leading-relaxed">
+                            Fanlar bo'yicha qo'llanmalar, konspektlar va testlar.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-lightborder dark:border-darkborder flex items-center justify-between text-xs font-semibold text-sage-600 dark:text-sage-400">
+                        <span data-i18n="openSection">Bo'limni ochish</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </button>
+            </div>
+
+            <!-- ==================== TAQVIM (ACADEMIC CALENDAR AT END OF MAIN PAGE) ==================== -->
+            <div class="mt-10 sm:mt-12 rounded-3xl bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder p-5 sm:p-8 shadow-xs">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 mb-6 border-b border-lightborder dark:border-darkborder">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-sage-600 dark:text-sage-400">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="calBadge">O'quv jadvali</span>
+                        </span>
+                        <h2 data-i18n="calTitle" class="text-xl sm:text-2xl font-extrabold mt-1">Taqvim</h2>
+                    </div>
+
+                    <!-- Month Switcher -->
+                    <div class="flex items-center gap-2 self-start sm:self-center bg-lighttint dark:bg-darktint p-1.5 rounded-2xl border border-lightborder dark:border-darkborder">
+                        <button onclick="changeCalendarMonth(-1)" class="w-9 h-9 rounded-xl bg-lightcard dark:bg-darkcard hover:bg-sage-600 hover:text-white flex items-center justify-center transition-colors cursor-pointer" aria-label="Oldingi oy">
+                            <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                        </button>
+                        <span id="calendar-month-label" class="px-3 text-xs sm:text-sm font-bold min-w-[130px] text-center">
+                            Dekabr 2026
+                        </span>
+                        <button onclick="changeCalendarMonth(1)" class="w-9 h-9 rounded-xl bg-lightcard dark:bg-darkcard hover:bg-sage-600 hover:text-white flex items-center justify-center transition-colors cursor-pointer" aria-label="Keyingi oy">
+                            <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8">
+                    <!-- Left: Monthly Grid -->
+                    <div class="lg:col-span-7">
+                        <div class="grid grid-cols-7 gap-1 text-center text-[11px] sm:text-xs font-bold text-lightmuted dark:text-darkmuted mb-2">
+                            <span>Du</span><span>Se</span><span>Ch</span><span>Pa</span><span>Ju</span><span>Sh</span><span>Ya</span>
+                        </div>
+                        <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5 sm:gap-2">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                        <div class="flex flex-wrap items-center gap-4 mt-4 pt-3 border-t border-lightborder dark:border-darkborder text-[11px] text-lightmuted dark:text-darkmuted">
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sage-600 dark:bg-sage-400"></span> <span data-i18n="calLegendEvent">Tadbir</span></span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-earth-500"></span> <span data-i18n="calLegendComp">Musobaqa</span></span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span> <span data-i18n="calLegendDeadline">O'quv muddati</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Right: Selected Date Schedule -->
+                    <div class="lg:col-span-5 rounded-2xl bg-lighttint dark:bg-darktint border border-lightborder dark:border-darkborder p-5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-3">
+                                <span id="calendar-selected-date-title" class="text-sm sm:text-base font-extrabold">
+                                    18-dekabr, 2026
+                                </span>
+                                <span data-i18n="calDayEvents" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder">
+                                    Kun tartibi
+                                </span>
+                            </div>
+                            <div id="calendar-day-events-list" class="space-y-3">
+                                <!-- Populated via JS -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- ==================== PAGE 2: BIZ HAQIMIZDA (ABOUT US) ==================== -->
+        <section id="view-about" class="page-view hidden view-animate py-7 sm:py-10 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="mb-6">
+                <span data-i18n="aboutBadge" class="text-xs font-bold uppercase tracking-wider text-sage-600 dark:text-sage-400">Ma'lumotlar bo'limi</span>
+                <h1 data-i18n="navAbout" class="text-2xl sm:text-3xl font-extrabold mt-1">Biz haqimizda</h1>
+            </div>
+
+            <!-- Interactive Filter Pill Buttons (NO "Aloqa" in filter pills) -->
+            <div class="flex overflow-x-auto no-scrollbar gap-2.5 pb-2 mb-7" role="tablist">
+                <button onclick="switchAboutFilter('general')" data-about-tab="general" data-i18n="tabGeneral" class="about-filter-btn px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold bg-sage-600 dark:bg-sage-400 text-white dark:text-darkbg shadow-md transition-all whitespace-nowrap cursor-pointer">
+                    Umumiy ma'lumot
+                </button>
+                <button onclick="switchAboutFilter('groups')" data-about-tab="groups" data-i18n="tabGroups" class="about-filter-btn px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-medium bg-lightcard dark:bg-darkcard text-lightmuted dark:text-darkmuted border border-lightborder dark:border-darkborder transition-all whitespace-nowrap cursor-pointer">
+                    Guruhlar (101–208)
+                </button>
+                <button onclick="switchAboutFilter('teachers')" data-about-tab="teachers" data-i18n="tabTeachers" class="about-filter-btn px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-medium bg-lightcard dark:bg-darkcard text-lightmuted dark:text-darkmuted border border-lightborder dark:border-darkborder transition-all whitespace-nowrap cursor-pointer">
+                    O'qituvchilar
+                </button>
+                <button onclick="switchAboutFilter('students')" data-about-tab="students" data-i18n="tabStudents" class="about-filter-btn px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-medium bg-lightcard dark:bg-darkcard text-lightmuted dark:text-darkmuted border border-lightborder dark:border-darkborder transition-all whitespace-nowrap cursor-pointer">
+                    Faol o'quvchilar
+                </button>
+            </div>
+
+            <!-- 2.1 PANEL: UMUMIY MA'LUMOT -->
+            <div id="about-panel-general" class="about-panel tab-animate space-y-6">
+                <div class="calm-card p-6 sm:p-8 bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder">
+                    <h2 data-i18n="aboutMissionTitle" class="text-lg sm:text-xl font-bold mb-3 flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-lighttint dark:bg-darktint text-sage-600 dark:text-sage-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="building" class="w-5 h-5"></i>
+                        </div>
+                        <span>Litsey tuzilmasi va ta'lim yo'nalishlari</span>
+                    </h2>
+                    <p data-i18n="aboutMissionText" class="text-sm sm:text-base text-lightmuted dark:text-darkmuted leading-relaxed mb-6">
+                        Toshkent Ixtisoslashtirilgan Akademik Litseyida 1-kurs (101–108-guruhlar) va 2-kurs (201–208-guruhlar) o'quvchilari 4 ta chuqurlashtirilgan yo'nalish bo'yicha tahsil oladi. Zamonaviy laboratoriyalar, axborot-resurs markazi va fan to'garaklari har bir o'quvchining salohiyatini rivojlantirishga xizmat qiladi.
+                    </p>
+
+                    <!-- 4 Educational Tracks -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 mb-6">
+                        <div class="p-4 rounded-2xl bg-lighttint dark:bg-darktint border border-lightborder dark:border-darkborder">
+                            <div class="w-8 h-8 rounded-lg bg-sage-600/15 text-sage-600 dark:text-sage-400 flex items-center justify-center mb-2.5">
+                                <i data-lucide="calculator" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="text-sm font-bold">Aniq fanlar</h3>
+                            <p class="text-xs text-lightmuted dark:text-darkmuted mt-1">Matematika, Fizika, Informatika, Iqtisodiyot</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-lighttint dark:bg-darktint border border-lightborder dark:border-darkborder">
+                            <div class="w-8 h-8 rounded-lg bg-sage-600/15 text-sage-600 dark:text-sage-400 flex items-center justify-center mb-2.5">
+                                <i data-lucide="flask-conical" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="text-sm font-bold">Tabiiy fanlar</h3>
+                            <p class="text-xs text-lightmuted dark:text-darkmuted mt-1">Kimyo, Biologiya, Tibbiyot asoslari</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-lighttint dark:bg-darktint border border-lightborder dark:border-darkborder">
+                            <div class="w-8 h-8 rounded-lg bg-sage-600/15 text-sage-600 dark:text-sage-400 flex items-center justify-center mb-2.5">
+                                <i data-lucide="scale" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="text-sm font-bold">Ijtimoiy-gumanitar</h3>
+                            <p class="text-xs text-lightmuted dark:text-darkmuted mt-1">Tarix, Huquqshunoslik, Ona tili va adabiyot</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-lighttint dark:bg-darktint border border-lightborder dark:border-darkborder">
+                            <div class="w-8 h-8 rounded-lg bg-sage-600/15 text-sage-600 dark:text-sage-400 flex items-center justify-center mb-2.5">
+                                <i data-lucide="languages" class="w-4 h-4"></i>
+                            </div>
+                            <h3 class="text-sm font-bold">Xorijiy tillar</h3>
+                            <p class="text-xs text-lightmuted dark:text-darkmuted mt-1">Ingliz filologiyasi, Xalqaro munosabatlar</p>
+                        </div>
+                    </div>
+
+                    <!-- Campus Facilities -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-5 border-t border-lightborder dark:border-darkborder mb-6">
+                        <div class="p-3.5 rounded-xl bg-sage-50 dark:bg-darktint">
+                            <span class="text-xl font-extrabold text-sage-600 dark:text-sage-400 font-display">16 ta</span>
+                            <p class="text-xs text-lightmuted dark:text-darkmuted mt-0.5">Akademik guruh</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-sage-50 dark:bg-darktint">
+                            <span class="text-xl font-extrabold text-sage-600 dark:text-sage-400 font-display">448 nafar</span>
+                            <p class="text-xs text-lightmuted dark:text-darkmuted mt-0.5">O'quvchilar soni</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-sage-50 dark:bg-darktint">
+                            <span class="text-xl font-extrabold text-sage-600 dark:text-sage-400 font-display">6 ta</span>
+                            <p class="text-xs text-lightmuted dark:text-darkmuted mt-0.5">STEM laboratoriya</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-sage-50 dark:bg-darktint">
+                            <span class="text-xl font-extrabold text-sage-600 dark:text-sage-400 font-display">12 000+</span>
+                            <p class="text-xs text-lightmuted dark:text-darkmuted mt-0.5">Kutubxona fondi</p>
+                        </div>
+                    </div>
+
+                    <!-- Official Contact Info Inside Umumiy Ma'lumot -->
+                    <div class="pt-5 border-t border-lightborder dark:border-darkborder">
+                        <h3 class="text-sm font-bold uppercase tracking-wider text-sage-600 dark:text-sage-400 mb-3">Rasmiy aloqa ma'lumotlari</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                            <div class="p-3.5 rounded-xl bg-lighttint dark:bg-darktint flex items-start gap-2.5">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-sage-600 dark:text-sage-400 shrink-0 mt-0.5"></i>
+                                <span>Toshkent sh., Mirzo Ulug'bek tumani, Ma'rifat ko'chasi, 14-uy</span>
+                            </div>
+                            <div class="p-3.5 rounded-xl bg-lighttint dark:bg-darktint flex items-start gap-2.5">
+                                <i data-lucide="phone" class="w-4 h-4 text-sage-600 dark:text-sage-400 shrink-0 mt-0.5"></i>
+                                <span>+998 (71) 234-56-78 • Dush–Shanba: 08:30–16:30</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2.2 PANEL: GURUHLAR (101–208) -->
+            <div id="about-panel-groups" class="about-panel hidden tab-animate">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+                    <p class="text-sm text-lightmuted dark:text-darkmuted">Guruh sahifasiga o'tish uchun kartochkani bosing.</p>
+                    <div class="inline-flex p-1 rounded-xl bg-lighttint dark:bg-darktint border border-lightborder dark:border-darkborder self-start">
+                        <button onclick="filterGroups('all')" data-grp="all" class="grp-tab px-3.5 py-2 rounded-lg text-xs font-semibold bg-lightcard dark:bg-darkcard shadow-2xs transition-all cursor-pointer">
+                            Barchasi (16)
+                        </button>
+                        <button onclick="filterGroups('1')" data-grp="1" class="grp-tab px-3.5 py-2 rounded-lg text-xs font-medium text-lightmuted dark:text-darkmuted transition-all cursor-pointer">
+                            1-kurs (101–108)
+                        </button>
+                        <button onclick="filterGroups('2')" data-grp="2" class="grp-tab px-3.5 py-2 rounded-lg text-xs font-medium text-lightmuted dark:text-darkmuted transition-all cursor-pointer">
+                            2-kurs (201–208)
+                        </button>
+                    </div>
+                </div>
+
+                <div id="groups-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <!-- Populated via JS: ONLY group number, field, student count, and tutor name -->
+                </div>
+            </div>
+
+            <!-- 2.3 PANEL: O'QITUVCHILAR -->
+            <div id="about-panel-teachers" class="about-panel hidden tab-animate">
+                <p class="text-sm text-lightmuted dark:text-darkmuted mb-6">Ustozning shaxsiy sahifasini ochish uchun kartochka ustiga bosing.</p>
+                <div id="teachers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Populated via JS: ONLY degree, certificates, and achievements -->
+                </div>
+            </div>
+
+            <!-- 2.4 PANEL: FAOL O'QUVCHILAR -->
+            <div id="about-panel-students" class="about-panel hidden tab-animate">
+                <div class="flex overflow-x-auto no-scrollbar gap-2 pb-2 mb-6">
+                    <button onclick="filterStudents('Barchasi')" data-filter="Barchasi" class="st-pill px-4 py-2 rounded-xl text-xs font-semibold bg-sage-600 dark:bg-sage-400 text-white dark:text-darkbg whitespace-nowrap cursor-pointer">Barchasi</button>
+                    <button onclick="filterStudents('Olimpiada')" data-filter="Olimpiada" class="st-pill px-4 py-2 rounded-xl text-xs font-medium bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder text-lightmuted dark:text-darkmuted whitespace-nowrap cursor-pointer">Olimpiada</button>
+                    <button onclick="filterStudents('Sertifikatlar')" data-filter="Sertifikatlar" class="st-pill px-4 py-2 rounded-xl text-xs font-medium bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder text-lightmuted dark:text-darkmuted whitespace-nowrap cursor-pointer">Sertifikatlar</button>
+                    <button onclick="filterStudents('Loyiha va Sport')" data-filter="Loyiha va Sport" class="st-pill px-4 py-2 rounded-xl text-xs font-medium bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder text-lightmuted dark:text-darkmuted whitespace-nowrap cursor-pointer">Loyiha va Sport</button>
+                </div>
+
+                <div id="students-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 2B: DEDICATED GROUP INFO PAGE ==================== -->
+        <section id="view-group-detail" class="page-view hidden view-animate py-7 sm:py-10 pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <button onclick="goBack()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder text-sm font-semibold hover:border-sage-600 transition-all mb-6 cursor-pointer">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span data-i18n="btnBack">Orqaga qaytish</span>
+            </button>
+
+            <div id="group-detail-content">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 2C: DEDICATED TEACHER PROFILE PAGE ==================== -->
+        <section id="view-teacher-detail" class="page-view hidden view-animate py-7 sm:py-10 pb-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+            <button onclick="goBack()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder text-sm font-semibold hover:border-sage-600 transition-all mb-6 cursor-pointer">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span data-i18n="btnBack">Orqaga qaytish</span>
+            </button>
+
+            <div id="teacher-detail-content">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 3: TADBIR VA MUSOBAQALAR ==================== -->
+        <section id="view-events" class="page-view hidden view-animate py-7 sm:py-10 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-sage-600 dark:text-sage-400">Litsey hayoti va bellashuvlar</span>
+                    <h1 data-i18n="navEvents" class="text-2xl sm:text-3xl font-extrabold mt-1">Tadbir va musobaqalar</h1>
+                </div>
+
+                <!-- Filters: Type + Status -->
+                <div class="flex flex-col sm:flex-row gap-2.5">
+                    <div class="inline-flex p-1.5 rounded-2xl bg-lighttint dark:bg-darktint border border-lightborder dark:border-darkborder self-start">
+                        <button onclick="setEventTypeFilter('all')" data-ev-type="all" class="ev-type-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-lightcard dark:bg-darkcard shadow-2xs transition-all cursor-pointer">
+                            Barchasi
+                        </button>
+                        <button onclick="setEventTypeFilter('event')" data-ev-type="event" class="ev-type-btn px-3.5 py-2 rounded-xl text-xs font-medium text-lightmuted dark:text-darkmuted transition-all cursor-pointer">
+                            Tadbirlar
+                        </button>
+                        <button onclick="setEventTypeFilter('competition')" data-ev-type="competition" class="ev-type-btn px-3.5 py-2 rounded-xl text-xs font-medium text-lightmuted dark:text-darkmuted transition-all cursor-pointer">
+                            Musobaqalar
+                        </button>
+                    </div>
+
+                    <div class="inline-flex p-1.5 rounded-2xl bg-lighttint dark:bg-darktint border border-lightborder dark:border-darkborder self-start">
+                        <button onclick="setEventStatusFilter('all')" data-ev-status="all" class="ev-status-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-sage-600 dark:bg-sage-400 text-white dark:text-darkbg shadow-2xs transition-all cursor-pointer">
+                            Hammasi
+                        </button>
+                        <button onclick="setEventStatusFilter('upcoming')" data-ev-status="upcoming" class="ev-status-btn px-3.5 py-2 rounded-xl text-xs font-medium text-lightmuted dark:text-darkmuted transition-all cursor-pointer">
+                            Kutilayotgan
+                        </button>
+                        <button onclick="setEventStatusFilter('past')" data-ev-status="past" class="ev-status-btn px-3.5 py-2 rounded-xl text-xs font-medium text-lightmuted dark:text-darkmuted transition-all cursor-pointer">
+                            O'tkazilgan
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="events-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 3B: EVENT / COMPETITION DETAIL PAGE ==================== -->
+        <section id="view-event-detail" class="page-view hidden view-animate py-7 sm:py-10 pb-20 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+            <button onclick="goBack()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder text-sm font-semibold hover:border-sage-600 transition-all mb-6 cursor-pointer">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                <span data-i18n="btnBack">Orqaga qaytish</span>
+            </button>
+
+            <div id="event-detail-content">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+        <!-- ==================== PAGE 4: KUTUBXONA (STUDY LIBRARY) ==================== -->
+        <section id="view-library" class="page-view hidden view-animate py-7 sm:py-10 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-sage-600 dark:text-sage-400">Elektron o'quv fondi</span>
+                    <h1 data-i18n="navLibrary" class="text-2xl sm:text-3xl font-extrabold mt-1">Kutubxona</h1>
+                </div>
+
+                <div class="relative w-full lg:w-80">
+                    <i data-lucide="search" class="w-4 h-4 text-lightmuted dark:text-darkmuted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="archive-search" oninput="renderArchive()" placeholder="Mavzu yoki fan bo'yicha qidirish..." class="w-full pl-10 pr-4 py-3 rounded-xl border border-lightborder dark:border-darkborder bg-lightcard dark:bg-darkcard text-sm focus:border-sage-600 dark:focus:border-sage-400 focus:outline-none">
+                </div>
+            </div>
+
+            <div class="flex overflow-x-auto no-scrollbar gap-2 pb-4 mb-4">
+                <button onclick="filterArchiveSubject('Barchasi')" data-subj="Barchasi" class="arc-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-sage-600 dark:bg-sage-400 text-white dark:text-darkbg whitespace-nowrap transition-all cursor-pointer">Barchasi</button>
+                <button onclick="filterArchiveSubject('Matematika')" data-subj="Matematika" class="arc-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder text-lightmuted dark:text-darkmuted whitespace-nowrap transition-all cursor-pointer">Matematika</button>
+                <button onclick="filterArchiveSubject('Fizika')" data-subj="Fizika" class="arc-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder text-lightmuted dark:text-darkmuted whitespace-nowrap transition-all cursor-pointer">Fizika</button>
+                <button onclick="filterArchiveSubject('Kimyo')" data-subj="Kimyo" class="arc-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder text-lightmuted dark:text-darkmuted whitespace-nowrap transition-all cursor-pointer">Kimyo</button>
+                <button onclick="filterArchiveSubject('Biologiya')" data-subj="Biologiya" class="arc-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder text-lightmuted dark:text-darkmuted whitespace-nowrap transition-all cursor-pointer">Biologiya</button>
+                <button onclick="filterArchiveSubject('Ingliz tili')" data-subj="Ingliz tili" class="arc-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder text-lightmuted dark:text-darkmuted whitespace-nowrap transition-all cursor-pointer">Ingliz tili</button>
+                <button onclick="filterArchiveSubject('Tarix')" data-subj="Tarix" class="arc-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder text-lightmuted dark:text-darkmuted whitespace-nowrap transition-all cursor-pointer">Tarix</button>
+            </div>
+
+            <div id="archive-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Populated via JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== FOOTER (CONTACT DETAILS REMAIN HERE) ==================== -->
+    <footer class="bg-lightcard dark:bg-darkcard border-t border-lightborder dark:border-darkborder py-8 px-4 sm:px-6 lg:px-8 mt-auto">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-lightmuted dark:text-darkmuted">
+            <div>
+                <div class="flex items-center gap-2 mb-2">
+                    <div class="w-7 h-7 rounded-lg bg-sage-600 dark:bg-sage-400 text-white dark:text-darkbg flex items-center justify-center">
+                        <i data-lucide="leaf" class="w-4 h-4"></i>
+                    </div>
+                    <span class="font-display font-bold text-sm text-lightink dark:text-darkink">Toshkent Ixtisoslashtirilgan Akademik Litsey</span>
+                </div>
+                <p class="leading-relaxed">O'quvchilar uchun ichki axborot va elektron kutubxona portali.</p>
+            </div>
+
+            <div class="space-y-1.5">
+                <p class="font-bold text-lightink dark:text-darkink uppercase tracking-wider text-[11px] mb-2">Aloqa ma'lumotlari</p>
+                <p class="flex items-center gap-2"><i data-lucide="map-pin" class="w-3.5 h-3.5 text-sage-600 dark:text-sage-400 shrink-0"></i> Toshkent sh., Mirzo Ulug'bek tumani, Ma'rifat ko'chasi, 14-uy</p>
+                <p class="flex items-center gap-2"><i data-lucide="phone" class="w-3.5 h-3.5 text-sage-600 dark:text-sage-400 shrink-0"></i> +998 (71) 234-56-78</p>
+                <p class="flex items-center gap-2"><i data-lucide="mail" class="w-3.5 h-3.5 text-sage-600 dark:text-sage-400 shrink-0"></i> info@akademiklitsey.uz</p>
+            </div>
+
+            <div class="space-y-1.5 md:text-right flex flex-col justify-between">
+                <div>
+                    <p class="font-bold text-lightink dark:text-darkink uppercase tracking-wider text-[11px] mb-2">Ish tartibi</p>
+                    <p>Dushanba – Shanba: 08:30 – 16:30</p>
+                    <p>Tyutorlar xonasi: 1-qavat, 108-xona</p>
+                </div>
+                <p class="text-[11px] pt-3 opacity-80">© 2026 Akademik Litsey Portali</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast-box" class="fixed bottom-5 right-4 left-4 sm:left-auto z-50 hidden items-center gap-3 bg-lightink dark:bg-darkcard text-white dark:text-darkink border border-transparent dark:border-darkborder px-4 py-3.5 rounded-2xl shadow-xl text-xs sm:text-sm font-medium view-animate">
+        <i data-lucide="check-circle" class="w-4 h-4 text-sage-400 shrink-0"></i>
+        <span id="toast-message">Amal bajarildi</span>
+    </div>
+
+    <!-- ==================== JAVASCRIPT LOGIC & DATA ==================== -->
+    <script>
+        // ==================== 1. MULTILINGUAL DICTIONARY (UZ / RU / EN) ====================
+        const i18n = {
+            uz: {
+                menuTitle: "Bo'limlar",
+                navHome: "Bosh sahifa",
+                navAbout: "Biz haqimizda",
+                navEvents: "Tadbir va musobaqalar",
+                navLibrary: "Kutubxona",
+                heroTitle: "Ilm, intizom va hamjihatlik makoni",
+                heroSubtitle: "O'quvchilar uchun guruh natijalari, tadbirlar jadvali va elektron kutubxona portali.",
+                heroBtnAbout: "Litseyimiz bilan tanishish",
+                heroBtnEvents: "Yangilik va tadbirlar",
+                cardAboutDesc: "101–208 guruhlar, ustozlar tarkibi va faol o'quvchilar.",
+                cardEventsDesc: "Kutilayotgan uchrashuvlar, olimpiadalar va natijalar.",
+                cardLibraryDesc: "Fanlar bo'yicha qo'llanmalar, konspektlar va testlar.",
+                openSection: "Bo'limni ochish",
+                calBadge: "O'quv jadvali",
+                calTitle: "Taqvim",
+                calLegendEvent: "Tadbir",
+                calLegendComp: "Musobaqa",
+                calLegendDeadline: "O'quv muddati",
+                calDayEvents: "Kun tartibi",
+                aboutBadge: "Ma'lumotlar bo'limi",
+                tabGeneral: "Umumiy ma'lumot",
+                tabGroups: "Guruhlar (101–208)",
+                tabTeachers: "O'qituvchilar",
+                tabStudents: "Faol o'quvchilar",
+                btnBack: "Orqaga qaytish"
+            },
+            ru: {
+                menuTitle: "Разделы",
+                navHome: "Главная",
+                navAbout: "О нас",
+                navEvents: "События и конкурсы",
+                navLibrary: "Библиотека",
+                heroTitle: "Пространство знаний, дисциплины и единства",
+                heroSubtitle: "Результаты групп, расписание мероприятий и электронная библиотека для учащихся лицея.",
+                heroBtnAbout: "Познакомиться с лицеем",
+                heroBtnEvents: "Новости и события",
+                cardAboutDesc: "Группы 101–208, преподаватели и активные учащиеся.",
+                cardEventsDesc: "Предстоящие встречи, олимпиады и результаты.",
+                cardLibraryDesc: "Учебные пособия, конспекты и тесты по предметам.",
+                openSection: "Открыть раздел",
+                calBadge: "Учебный график",
+                calTitle: "Календарь",
+                calLegendEvent: "Мероприятие",
+                calLegendComp: "Конкурс",
+                calLegendDeadline: "Учебный срок",
+                calDayEvents: "Расписание дня",
+                aboutBadge: "Информационный раздел",
+                tabGeneral: "Общая информация",
+                tabGroups: "Группы (101–208)",
+                tabTeachers: "Преподаватели",
+                tabStudents: "Активные ученики",
+                btnBack: "Назад"
+            },
+            en: {
+                menuTitle: "Navigation",
+                navHome: "Home",
+                navAbout: "About Us",
+                navEvents: "Events & Competitions",
+                navLibrary: "Library",
+                heroTitle: "A space for knowledge, discipline, and unity",
+                heroSubtitle: "Group achievements, event schedules, and digital study library for lyceum students.",
+                heroBtnAbout: "Explore Our Lyceum",
+                heroBtnEvents: "News & Events",
+                cardAboutDesc: "Groups 101–208, faculty members, and top students.",
+                cardEventsDesc: "Upcoming meetings, olympiads, and results.",
+                cardLibraryDesc: "Study guides, lecture notes, and practice tests.",
+                openSection: "Open section",
+                calBadge: "Academic Schedule",
+                calTitle: "Calendar",
+                calLegendEvent: "Event",
+                calLegendComp: "Competition",
+                calLegendDeadline: "Deadline",
+                calDayEvents: "Day Schedule",
+                aboutBadge: "Information Hub",
+                tabGeneral: "General Info",
+                tabGroups: "Groups (101–208)",
+                tabTeachers: "Teachers",
+                tabStudents: "Active Students",
+                btnBack: "Go Back"
+            }
+        };
+
+        let currentLang = localStorage.getItem('lyceum_lang') || 'uz';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            localStorage.setItem('lyceum_lang', lang);
+            const labelMap = { uz: "O'Z", ru: "RU", en: "EN" };
+            document.getElementById('current-lang-label').textContent = labelMap[lang] || "O'Z";
+            document.getElementById('lang-menu').classList.add('hidden');
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (i18n[lang] && i18n[lang][key]) {
+                    el.textContent = i18n[lang][key];
+                }
+            });
+
+            renderCalendar();
+        }
+
+        function toggleLangMenu() {
+            document.getElementById('lang-menu').classList.toggle('hidden');
+        }
+
+        // ==================== 2. THEME SYSTEM (SINGLE HEADER TOGGLE) ====================
+        function initTheme() {
+            const savedTheme = localStorage.getItem('lyceum_theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('lyceum_theme', isDark ? 'dark' : 'light');
+            lucide.createIcons();
+        }
+
+        // ==================== 3. CORE DATA: TEACHERS, GROUPS, EVENTS, LIBRARY ====================
+        const teachersData = [
+            {
+                id: "raximov",
+                name: "Prof. Akmaljon Raximov",
+                subject: "Matematika kafedrasi mudiri",
+                age: "46 yosh",
+                nationality: "O'zbek",
+                languages: ["O'zbek tili", "Rus tili (C1)", "Ingliz tili (B2)"],
+                degree: "Fizika-matematika fanlari nomzodi • Oliy toifa",
+                tutorOfGroup: "201",
+                initials: "AR",
+                certificates: [
+                    "\"Eng yaxshi fan o'qituvchisi\" ko'krak nishoni",
+                    "Xalqaro matematika olimpiadasi trenerlar sertifikati"
+                ],
+                successes: [
+                    "14 nafar shogirdi Respublika fan olimpiadasi g'olibi",
+                    "Olimpiada masalalari bo'yicha 3 ta o'quv qo'llanma muallifi"
+                ]
+            },
+            {
+                id: "sodiqova",
+                name: "Dilfuza Sodiqova",
+                subject: "Ingliz tili va adabiyoti",
+                age: "34 yosh",
+                nationality: "O'zbek",
+                languages: ["O'zbek tili", "Ingliz tili (C2)", "Fransuz tili (B1)"],
+                degree: "Filologiya magistri • Oliy toifali pedagog",
+                tutorOfGroup: "106",
+                initials: "DS",
+                certificates: [
+                    "Cambridge CELTA (Pass A) sertifikati",
+                    "IELTS Academic 8.5 ball sertifikati"
+                ],
+                successes: [
+                    "45 nafar shogirdi IELTS 7.5–8.5 natijani qo'lga kiritgan",
+                    "\"Academic Writing\" metodik qo'llanmasi muallifi"
+                ]
+            },
+            {
+                id: "tursunov",
+                name: "Otabek Tursunov",
+                subject: "Fizika va astronomiya",
+                age: "39 yosh",
+                nationality: "O'zbek",
+                languages: ["O'zbek tili", "Rus tili (C1)", "Ingliz tili (B2)"],
+                degree: "Oliy toifali pedagog • Katta ilmiy xodim",
+                tutorOfGroup: "202",
+                initials: "OT",
+                certificates: [
+                    "O'zbekiston Fizika jamiyati faxriy sertifikati",
+                    "STEM laboratoriyalarini boshqarish sertifikati"
+                ],
+                successes: [
+                    "Xalqaro fizika olimpiadasi saralash bosqichi hakamlar hay'ati a'zosi",
+                    "Litseyning zamonaviy fizika laboratoriya loyihasi rahbari"
+                ]
+            },
+            {
+                id: "qodirova",
+                name: "Nilufar Qodirova",
+                subject: "Kimyo va biologiya kafedrasi",
+                age: "41 yosh",
+                nationality: "O'zbek",
+                languages: ["O'zbek tili", "Rus tili (B2)", "Ingliz tili (B2)"],
+                degree: "Biologiya fanlari bo'yicha PhD • Oliy toifa",
+                tutorOfGroup: "104",
+                initials: "NQ",
+                certificates: [
+                    "\"Innovatsion pedagog\" respublika tanlovi 1-darajali diplomi",
+                    "Biokimyo va molekulyar tahlil malaka sertifikati"
+                ],
+                successes: [
+                    "Xalqaro Mendeleyev kimyo olimpiadasi sovrindorlarini tayyorlagan",
+                    "20 dan ortiq ilmiy maqolalar muallifi"
+                ]
+            },
+            {
+                id: "xolmatov",
+                name: "Jamshid Xolmatov",
+                subject: "Informatika va dasturlash",
+                age: "31 yosh",
+                nationality: "O'zbek",
+                languages: ["O'zbek tili", "Ingliz tili (C1)", "Rus tili (B2)"],
+                degree: "Katta o'qituvchi • Algoritmik dasturlash mentori",
+                tutorOfGroup: "102",
+                initials: "JX",
+                certificates: [
+                    "ICPC murabbiylik sertifikati",
+                    "Python va C++ professional ekspert sertifikati"
+                ],
+                successes: [
+                    "Respublika litseylar xakatonida 1-o'rinni egallagan jamoa rahbari",
+                    "Litseyning ichki elektron baholash tizimi hammuallifi"
+                ]
+            },
+            {
+                id: "mirzayeva",
+                name: "Gulnora Mirzayeva",
+                subject: "Ona tili va adabiyot",
+                age: "48 yosh",
+                nationality: "O'zbek",
+                languages: ["O'zbek tili", "Rus tili (B2)", "Turk tili (B1)"],
+                degree: "Oliy toifali ustoz • Xalq ta'limi a'lochisi",
+                tutorOfGroup: "108",
+                initials: "GM",
+                certificates: [
+                    "\"Xalq ta'limi a'lochisi\" ko'krak nishoni",
+                    "Ona tili va adabiyotdan Milliy sertifikat (A+)"
+                ],
+                successes: [
+                    "\"Kitobxon avlod\" litsey loyihasi asoschisi",
+                    "12 nafar o'quvchisi Alisher Navoiy nomidagi tanlov g'olibi"
+                ]
+            }
+        ];
+
+        const groupsData = [
+            {
+                id: "101", num: "101-guruh", course: "1", field: "Aniq fanlar (Matematika-Fizika)", tutor: "Prof. A. Raximov", tutorId: "raximov", studentsCount: 28,
+                certificatesList: [
+                    { student: "Kamola Ismoilova", score: "Milliy sertifikat • B+ (86 ball)", title: "Matematika fanidan Milliy sertifikat", date: "Noyabr 2026" },
+                    { student: "Javohir Rustamov", score: "IELTS Academic • 7.0 ball", title: "Xalqaro ingliz tili sertifikati", date: "Oktabr 2026" },
+                    { student: "Sardor Alimov", score: "92 / 100 ball", title: "Fizika fanidan tuman olimpiadasi sertifikati", date: "Noyabr 2026" }
+                ],
+                competitionsList: [
+                    { name: "Kuzgi Matematika Olimpiadasi", rank: "3-o'rin" },
+                    { name: "\"Zakovat\" Litsey Kubogi", rank: "2-o'rin" }
+                ],
+                top3: [
+                    { rank: 1, name: "Kamola Ismoilova", specialty: "Matematika va Fizika", avgScore: "96.4 ball" },
+                    { rank: 2, name: "Javohir Rustamov", specialty: "Matematika va Ingliz tili", avgScore: "94.1 ball" },
+                    { rank: 3, name: "Sardor Alimov", specialty: "Fizika va Informatika", avgScore: "92.8 ball" }
+                ]
+            },
+            {
+                id: "102", num: "102-guruh", course: "1", field: "Aniq fanlar (Matematika-IT)", tutor: "Jamshid Xolmatov", tutorId: "xolmatov", studentsCount: 28,
+                certificatesList: [
+                    { student: "Javohir Tursunov", score: "98 / 100 ball (A+)", title: "Python va Algoritmlar bo'yicha IT-Park sertifikati", date: "Noyabr 2026" },
+                    { student: "Murodjon Qosimov", score: "Milliy sertifikat • A (91 ball)", title: "Matematika fanidan Milliy sertifikat", date: "Oktabr 2026" }
+                ],
+                competitionsList: [
+                    { name: "Yosh dasturchilar xakatoni", rank: "1-o'rin" },
+                    { name: "Kuzgi Matematika Olimpiadasi", rank: "4-o'rin" }
+                ],
+                top3: [
+                    { rank: 1, name: "Javohir Tursunov", specialty: "Algoritmik dasturlash", avgScore: "97.2 ball" },
+                    { rank: 2, name: "Murodjon Qosimov", specialty: "Oliy matematika", avgScore: "94.8 ball" },
+                    { rank: 3, name: "Ruxshona G'aniyeva", specialty: "Informatika va Ingliz tili", avgScore: "92.5 ball" }
+                ]
+            },
+            {
+                id: "103", num: "103-guruh", course: "1", field: "Aniq fanlar (Iqtisodiyot)", tutor: "Prof. A. Raximov", tutorId: "raximov", studentsCount: 27,
+                certificatesList: [
+                    { student: "Dilnoza Xasanova", score: "IELTS Academic • 7.5 ball", title: "Xalqaro til sertifikati", date: "Noyabr 2026" },
+                    { student: "Otabek Norboyev", score: "89 / 100 ball", title: "Moliyaviy savodxonlik olimpiadasi sertifikati", date: "Oktabr 2026" }
+                ],
+                competitionsList: [
+                    { name: "Yosh iqtisodchilar forumi", rank: "2-o'rin" }
+                ],
+                top3: [
+                    { rank: 1, name: "Dilnoza Xasanova", specialty: "Iqtisodiyot va Ingliz tili", avgScore: "95.0 ball" },
+                    { rank: 2, name: "Otabek Norboyev", specialty: "Matematika va Moliya", avgScore: "93.2 ball" },
+                    { rank: 3, name: "Nigora Sultonova", specialty: "Iqtisodiy tahlil", avgScore: "91.6 ball" }
+                ]
+            },
+            {
+                id: "104", num: "104-guruh", course: "1", field: "Tabiiy fanlar (Kimyo-Biologiya)", tutor: "Nilufar Qodirova", tutorId: "qodirova", studentsCount: 29,
+                certificatesList: [
+                    { student: "Sevara Karimova", score: "Milliy sertifikat • A+ (96 ball)", title: "Kimyo fanidan Milliy sertifikat", date: "Noyabr 2026" },
+                    { student: "Aziza To'rayeva", score: "Milliy sertifikat • A (90 ball)", title: "Biologiya fanidan Milliy sertifikat", date: "Oktabr 2026" }
+                ],
+                competitionsList: [
+                    { name: "Hududiy Kimyo Olimpiadasi", rank: "1-o'rin" },
+                    { name: "\"Yashil litsey\" ekologik viktorinasi", rank: "1-o'rin" }
+                ],
+                top3: [
+                    { rank: 1, name: "Sevara Karimova", specialty: "Organik va noorganik kimyo", avgScore: "97.8 ball" },
+                    { rank: 2, name: "Aziza To'rayeva", specialty: "Molekulyar biologiya", avgScore: "95.3 ball" },
+                    { rank: 3, name: "Jamol Mahmudov", specialty: "Kimyo va Biologiya", avgScore: "93.0 ball" }
+                ]
+            },
+            {
+                id: "105", num: "105-guruh", course: "1", field: "Tabiiy fanlar (Tibbiyot yo'nalishi)", tutor: "Nilufar Qodirova", tutorId: "qodirova", studentsCount: 28,
+                certificatesList: [
+                    { student: "Madina Sobirova", score: "Milliy sertifikat • B+ (85 ball)", title: "Biologiya fanidan Milliy sertifikat", date: "Noyabr 2026" }
+                ],
+                competitionsList: [
+                    { name: "Yosh biologlar bellashuvi", rank: "2-o'rin" }
+                ],
+                top3: [
+                    { rank: 1, name: "Madina Sobirova", specialty: "Biologiya va Anatomiya", avgScore: "94.6 ball" },
+                    { rank: 2, name: "Eldor Hamroyev", specialty: "Kimyo va Biologiya", avgScore: "92.9 ball" },
+                    { rank: 3, name: "Gulnoza Jo'rayeva", specialty: "Biologiya", avgScore: "91.4 ball" }
+                ]
+            },
+            {
+                id: "106", num: "106-guruh", course: "1", field: "Xorijiy tillar (Ingliz filologiyasi)", tutor: "Dilfuza Sodiqova", tutorId: "sodiqova", studentsCount: 28,
+                certificatesList: [
+                    { student: "Nilufar Hamidova", score: "IELTS Academic • 8.0 ball", title: "Xalqaro ingliz tili sertifikati", date: "Noyabr 2026" },
+                    { student: "Kamronbek Toshpo'latov", score: "IELTS Academic • 7.5 ball", title: "Xalqaro ingliz tili sertifikati", date: "Oktabr 2026" },
+                    { student: "Rayhona Islomova", score: "CEFR • C1 daraja", title: "Milliy chet tili sertifikati", date: "Noyabr 2026" }
+                ],
+                competitionsList: [
+                    { name: "Debat klubi kuzgi turniri", rank: "1-o'rin" },
+                    { name: "Ingliz tili Insholar Tanlovi", rank: "2-o'rin" }
+                ],
+                top3: [
+                    { rank: 1, name: "Nilufar Hamidova", specialty: "Ingliz filologiyasi", avgScore: "97.1 ball" },
+                    { rank: 2, name: "Kamronbek Toshpo'latov", specialty: "Akademik ingliz tili", avgScore: "95.0 ball" },
+                    { rank: 3, name: "Rayhona Islomova", specialty: "Ingliz va Fransuz tillari", avgScore: "93.7 ball" }
+                ]
+            },
+            {
+                id: "107", num: "107-guruh", course: "1", field: "Xorijiy tillar (Xalqaro munosabatlar)", tutor: "Dilfuza Sodiqova", tutorId: "sodiqova", studentsCount: 27,
+                certificatesList: [
+                    { student: "Amirxon Saidov", score: "IELTS 7.5 & Goethe B1", title: "Ikki xorijiy til sertifikati", date: "Noyabr 2026" }
+                ],
+                competitionsList: [
+                    { name: "Model UN (BMT modeli) konferensiyasi", rank: "3-o'rin" }
+                ],
+                top3: [
+                    { rank: 1, name: "Amirxon Saidov", specialty: "Xalqaro munosabatlar", avgScore: "94.9 ball" },
+                    { rank: 2, name: "Farangiz Xolmatova", specialty: "Ingliz tili va Tarix", avgScore: "93.1 ball" },
+                    { rank: 3, name: "Temur Rasulov", specialty: "Jahon tarixi", avgScore: "91.8 ball" }
+                ]
+            },
+            {
+                id: "108", num: "108-guruh", course: "1", field: "Ijtimoiy-gumanitar (Tarix-Huquq)", tutor: "Gulnora Mirzayeva", tutorId: "mirzayeva", studentsCount: 28,
+                certificatesList: [
+                    { student: "Zarina Rustamova", score: "Milliy sertifikat • A+ (96 ball)", title: "Ona tili va adabiyot sertifikati", date: "Noyabr 2026" },
+                    { student: "Bobur Xudoyberdiyev", score: "Milliy sertifikat • A (91 ball)", title: "Tarix fanidan Milliy sertifikat", date: "Oktabr 2026" }
+                ],
+                competitionsList: [
+                    { name: "Huquq bilimdonlari ko'rik-tanlovi", rank: "1-o'rin" }
+                ],
+                top3: [
+                    { rank: 1, name: "Zarina Rustamova", specialty: "Ona tili va Adabiyot", avgScore: "96.8 ball" },
+                    { rank: 2, name: "Bobur Xudoyberdiyev", specialty: "Tarix va Huquqshunoslik", avgScore: "94.5 ball" },
+                    { rank: 3, name: "Sarvinoz Ortiqova", specialty: "Davlat va huquq asoslari", avgScore: "92.4 ball" }
+                ]
+            },
+            // 2-KURS (201–208)
+            {
+                id: "201", num: "201-guruh", course: "2", field: "Aniq fanlar (Matematika-Fizika)", tutor: "Prof. Akmaljon Raximov", tutorId: "raximov", studentsCount: 28,
+                certificatesList: [
+                    { student: "Madina Abdullayeva", score: "SAT 1520 & Milliy sertifikat A+", title: "Xalqaro SAT va Matematika sertifikati", date: "Noyabr 2026" },
+                    { student: "Dostonbek Ergashev", score: "Milliy sertifikat • A+ (95 ball)", title: "Fizika fanidan Milliy sertifikat", date: "Oktabr 2026" },
+                    { student: "Shoxrux Olimov", score: "IELTS Academic • 8.0 ball", title: "Xalqaro ingliz tili sertifikati", date: "Sentabr 2026" }
+                ],
+                competitionsList: [
+                    { name: "Kuzgi Matematika Olimpiadasi", rank: "1-o'rin" },
+                    { name: "\"Zakovat\" Litsey Kubogi", rank: "1-o'rin" }
+                ],
+                top3: [
+                    { rank: 1, name: "Madina Abdullayeva", specialty: "Oliy matematika va SAT", avgScore: "98.6 ball" },
+                    { rank: 2, name: "Dostonbek Ergashev", specialty: "Nazariy fizika", avgScore: "96.9 ball" },
+                    { rank: 3, name: "Shoxrux Olimov", specialty: "Matematika va Ingliz tili", avgScore: "95.4 ball" }
+                ]
+            },
+            {
+                id: "202", num: "202-guruh", course: "2", field: "Aniq fanlar (Matematika-IT)", tutor: "Otabek Tursunov", tutorId: "tursunov", studentsCount: 28,
+                certificatesList: [
+                    { student: "Boburmirzo Alimov", score: "SAT 1510 & AWS Cloud", title: "SAT va Bulutli texnologiyalar sertifikati", date: "Noyabr 2026" },
+                    { student: "Sanjarbek Komilov", score: "Milliy sertifikat • A (92 ball)", title: "Matematika fanidan Milliy sertifikat", date: "Oktabr 2026" }
+                ],
+                competitionsList: [
+                    { name: "Yoshlar startap loyihalari tanlovi", rank: "1-o'rin" },
+                    { name: "\"Zakovat\" Litsey Kubogi", rank: "1-o'rin" }
+                ],
+                top3: [
+                    { rank: 1, name: "Boburmirzo Alimov", specialty: "Dasturiy injiniring", avgScore: "97.5 ball" },
+                    { rank: 2, name: "Sanjarbek Komilov", specialty: "Matematika va Fizika", avgScore: "95.1 ball" },
+                    { rank: 3, name: "Nigina Axmedova", specialty: "Data Analitika", avgScore: "93.6 ball" }
+                ]
+            },
+            {
+                id: "203", num: "203-guruh", course: "2", field: "Aniq fanlar (Iqtisodiyot)", tutor: "Prof. Akmaljon Raximov", tutorId: "raximov", studentsCount: 27,
+                certificatesList: [
+                    { student: "Temurbek Sobirov", score: "IELTS 7.5 & FIDE 2150", title: "Xalqaro til va shaxmat reyting sertifikati", date: "Oktabr 2026" }
+                ],
+                competitionsList: [
+                    { name: "Toshkent shahar shaxmat chempionati", rank: "1-o'rin" }
+                ],
+                top3: [
+                    { rank: 1, name: "Temurbek Sobirov", specialty: "Iqtisodiyot va Mantiq", avgScore: "95.8 ball" },
+                    { rank: 2, name: "Kamola Abduvaliyeva", specialty: "Moliya va Audit", avgScore: "94.0 ball" },
+                    { rank: 3, name: "Farrux Nematov", specialty: "Matematika", avgScore: "92.2 ball" }
+                ]
+            },
+            {
+                id: "204", num: "204-guruh", course: "2", field: "Tabiiy fanlar (Kimyo-Biologiya)", tutor: "Nilufar Qodirova", tutorId: "qodirova", studentsCount: 28,
+                certificatesList: [
+                    { student: "Malika Turg'unova", score: "Kimyo A+ & Biologiya A+", title: "Ikki fandan oliy Milliy sertifikat", date: "Noyabr 2026" }
+                ],
+                competitionsList: [
+                    { name: "Respublika fan olimpiadasi (shahar bosqichi)", rank: "2-o'rin" }
+                ],
+                top3: [
+                    { rank: 1, name: "Malika Turg'unova", specialty: "Kimyo va Biologiya", avgScore: "97.9 ball" },
+                    { rank: 2, name: "Bekzod Alimardonov", specialty: "Organik kimyo", avgScore: "94.7 ball" },
+                    { rank: 3, name: "Ziyoda G'ofurova", specialty: "Genetika", avgScore: "93.1 ball" }
+                ]
+            },
+            {
+                id: "205", num: "205-guruh", course: "2", field: "Tabiiy fanlar (Tibbiyot yo'nalishi)", tutor: "Nilufar Qodirova", tutorId: "qodirova", studentsCount: 28,
+                certificatesList: [
+                    { student: "Shahnoza Xakimova", score: "Milliy sertifikat • A (93 ball)", title: "Biologiya fanidan Milliy sertifikat", date: "Noyabr 2026" }
+                ],
+                competitionsList: [
+                    { name: "Tibbiyot va sog'lom turmush tarzi viktorinasi", rank: "1-o'rin" }
+                ],
+                top3: [
+                    { rank: 1, name: "Shahnoza Xakimova", specialty: "Tibbiy biologiya", avgScore: "95.5 ball" },
+                    { rank: 2, name: "Doston Boltaboyev", specialty: "Kimyo", avgScore: "93.4 ball" },
+                    { rank: 3, name: "Sevara Ermatova", specialty: "Biologiya", avgScore: "92.0 ball" }
+                ]
+            },
+            {
+                id: "206", num: "206-guruh", course: "2", field: "Xorijiy tillar (Ingliz filologiyasi)", tutor: "Dilfuza Sodiqova", tutorId: "sodiqova", studentsCount: 28,
+                certificatesList: [
+                    { student: "Azizbek Yo'ldoshev", score: "IELTS 8.5 & SAT 1540", title: "Xalqaro IELTS va SAT sertifikatlari", date: "Noyabr 2026" },
+                    { student: "Jasmina Ro'ziyeva", score: "IELTS Academic • 8.0 ball", title: "Xalqaro ingliz tili sertifikati", date: "Oktabr 2026" }
+                ],
+                competitionsList: [
+                    { name: "Ingliz tili Insholar Tanlovi", rank: "1-o'rin" }
+                ],
+                top3: [
+                    { rank: 1, name: "Azizbek Yo'ldoshev", specialty: "Ingliz filologiyasi va SAT", avgScore: "98.3 ball" },
+                    { rank: 2, name: "Jasmina Ro'ziyeva", specialty: "Akademik yozuv", avgScore: "96.1 ball" },
+                    { rank: 3, name: "Mirjalol Asqarov", specialty: "Tarjimashunoslik", avgScore: "94.2 ball" }
+                ]
+            },
+            {
+                id: "207", num: "207-guruh", course: "2", field: "Xorijiy tillar (Xalqaro munosabatlar)", tutor: "Dilfuza Sodiqova", tutorId: "sodiqova", studentsCount: 27,
+                certificatesList: [
+                    { student: "Sarvarbek Olimov", score: "IELTS 7.5 & TOPIK 4", title: "Ingliz va Koreys tillari sertifikati", date: "Noyabr 2026" }
+                ],
+                competitionsList: [
+                    { name: "Ingliz tili Insholar Tanlovi", rank: "3-o'rin" }
+                ],
+                top3: [
+                    { rank: 1, name: "Sarvarbek Olimov", specialty: "Sharqshunoslik va Ingliz tili", avgScore: "95.2 ball" },
+                    { rank: 2, name: "Nafisa Abdurasulova", specialty: "Xalqaro huquq", avgScore: "93.8 ball" },
+                    { rank: 3, name: "Kamol Jo'raboyev", specialty: "Jahon tarixi", avgScore: "91.9 ball" }
+                ]
+            },
+            {
+                id: "208", num: "208-guruh", course: "2", field: "Ijtimoiy-gumanitar (Tarix-Huquq)", tutor: "Gulnora Mirzayeva", tutorId: "mirzayeva", studentsCount: 28,
+                certificatesList: [
+                    { student: "Dildora Qahhorova", score: "Tarix A & Ona tili A", title: "Ijtimoiy fanlardan Milliy sertifikatlar", date: "Noyabr 2026" }
+                ],
+                competitionsList: [
+                    { name: "\"Zakovat\" Litsey Kubogi", rank: "3-o'rin" }
+                ],
+                top3: [
+                    { rank: 1, name: "Dildora Qahhorova", specialty: "Tarix va Ona tili", avgScore: "96.0 ball" },
+                    { rank: 2, name: "Sanjar Bo'riyev", specialty: "Huquqshunoslik", avgScore: "94.1 ball" },
+                    { rank: 3, name: "Feruza Ibrohimova", specialty: "Adabiyotshunoslik", avgScore: "92.7 ball" }
+                ]
+            }
+        ];
+
+        const studentsData = [
+            { name: "Madina Abdullayeva", group: "201-guruh", groupId: "201", category: "Olimpiada", title: "Respublika Matematika Olimpiadasi — 1-o'rin", desc: "Algebra va geometriya yo'nalishida eng yuqori natijani qo'lga kiritdi." },
+            { name: "Azizbek Yo'ldoshev", group: "206-guruh", groupId: "206", category: "Sertifikatlar", title: "IELTS 8.5 va SAT 1540 ball", desc: "Xalqaro imtihonlarda litsey rekordini yangiladi." },
+            { name: "Sevara Karimova", group: "104-guruh", groupId: "104", category: "Olimpiada", title: "Hududiy Kimyo Olimpiadasi — 1-o'rin", desc: "Amaliy laboratoriya va nazariy bosqichda mutlaq g'olib." },
+            { name: "Boburmirzo Alimov", group: "202-guruh", groupId: "202", category: "Loyiha va Sport", title: "\"EcoSchool\" ilovasi — Startap g'olibi", desc: "Resurslarni tejashga qaratilgan raqamli platforma muallifi." },
+            { name: "Zarina Rustamova", group: "108-guruh", groupId: "108", category: "Sertifikatlar", title: "Ona tili va adabiyotdan Milliy sertifikat (A+)", desc: "Adabiy tahlil va esse yozish bo'yicha 96% natija." },
+            { name: "Temurbek Sobirov", group: "203-guruh", groupId: "203", category: "Loyiha va Sport", title: "Shaxmat bo'yicha Toshkent shahar chempioni", desc: "Litsey terma jamoasi sardori sifatida 1-o'rinni egalladi." }
+        ];
+
+        const eventsAndCompsData = [
+            {
+                id: "ev-1",
+                type: "event",
+                status: "upcoming",
+                tag: "Ilmiy konferensiya",
+                title: "Qishki ilmiy-amaliy o'quvchilar konferensiyasi",
+                dateTime: "18-dekabr 2026 • 14:00",
+                calYear: 2026, calMonth: 11, calDay: 18, calKind: "event",
+                location: "Litsey majlislar zali (2-qavat)",
+                forWho: "1- va 2-kurs o'quvchilari (101–208)",
+                language: "O'zbek va ingliz tillarida",
+                responsible: "Aniq fanlar kafedrasi va 201-guruh",
+                image: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=900&q=80",
+                summary: "O'quvchilarning matematika, fizika va ekologiya bo'yicha ilmiy maqolalari taqdimoti.",
+                fullDescription: "Konferensiya davomida o'quvchilar o'z ilmiy rahbarlari bilan birgalikda tayyorlagan tadqiqot ishlarini taqdim etadilar. Eng yaxshi ma'ruzalar litsey ilmiy to'plamida chop etiladi."
+            },
+            {
+                id: "comp-3",
+                type: "competition",
+                status: "upcoming",
+                tag: "Musobaqa",
+                title: "Qishki Ingliz tili Debat Turniri",
+                dateTime: "22-dekabr 2026 • 14:30",
+                calYear: 2026, calMonth: 11, calDay: 22, calKind: "competition",
+                location: "Kovorking va konferensiya zali",
+                language: "Ingliz tili",
+                responsible: "Ingliz tili kafedrasi (D. Sodiqova)",
+                image: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?auto=format&fit=crop&w=900&q=80",
+                summary: "Notiqlik san'ati va akademik ingliz tilida parlament debati musobaqasi.",
+                fullDescription: "Turnir Britaniya parlament debati formatida o'tkaziladi. Har bir guruhdan 3 kishilik jamoalar ishtirok etadi.",
+                judges: [
+                    { name: "Dilfuza Sodiqova", role: "Bosh hakam • CELTA & IELTS 8.5 eksperti" },
+                    { name: "Amirxon Saidov", role: "Hakamlar a'zosi • Model UN sovrindori" }
+                ],
+                results: [
+                    { rank: "Kutilmoqda", participant: "Saralash jamoalari ro'yxati", group: "101–208-guruhlar", score: "22-dekabrda e'lon qilinadi" }
+                ],
+                questionsFileName: "Debat_Turniri_Mavzular.txt",
+                questionsContent: "Qishki Ingliz tili Debat Turniri — Mavzular:\n1. AI tools in modern classrooms.\n2. Green energy transition in cities.",
+                answersFileName: "Debat_Turniri_Mezonlar.txt",
+                answersContent: "Baholash mezonlari:\n1. Argumentation (40 ball)\n2. Rebuttal (30 ball)\n3. Fluency (30 ball)"
+            },
+            {
+                id: "ev-2",
+                type: "event",
+                status: "upcoming",
+                tag: "Uchrashuv",
+                title: "Xalqaro universitetlar bilan ochiq muloqot",
+                dateTime: "24-dekabr 2026 • 11:00",
+                calYear: 2026, calMonth: 11, calDay: 24, calKind: "event",
+                location: "Axborot-resurs markazi",
+                forWho: "2-kurs bitiruvchilari (201–208-guruhlar)",
+                language: "Ingliz va o'zbek tillarida",
+                responsible: "Xorijiy tillar kafedrasi va 206-guruh",
+                image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&w=900&q=80",
+                summary: "Grant dasturlari, SAT va IELTS imtihonlariga tayyorlanish bo'yicha amaliy maslahatlar.",
+                fullDescription: "Xorijiy oliygohlarda tahsil olayotgan litsey bitiruvchilari hujjat topshirish va grant yutish bosqichlari bo'yicha o'z tajribalari bilan o'rtoqlashadilar."
+            },
+            {
+                id: "comp-1",
+                type: "competition",
+                status: "past",
+                tag: "Musobaqa",
+                title: "Kuzgi Matematika Olimpiadasi",
+                dateTime: "28-noyabr 2026 • 09:30",
+                calYear: 2026, calMonth: 10, calDay: 28, calKind: "competition",
+                location: "Asosiy o'quv binosi, 3-qavat",
+                language: "O'zbek tili",
+                responsible: "Matematika kafedrasi (Prof. A. Raximov)",
+                image: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=900&q=80",
+                summary: "Yozma va mantiqiy matematika masalalari bo'yicha litsey ichki olimpiadasi.",
+                fullDescription: "Olimpiada 2 bosqichda o'tkazildi. Eng yuqori natija ko'rsatgan o'quvchilar shahar fan olimpiadasiga yo'llanma oldilar.",
+                judges: [
+                    { name: "Prof. Akmaljon Raximov", role: "Hakamlar hay'ati raisi" },
+                    { name: "Jamshid Xolmatov", role: "Hakamlar a'zosi • Mantiq eksperti" }
+                ],
+                results: [
+                    { rank: "1-o'rin", participant: "Madina Abdullayeva", group: "201-guruh", score: "96 / 100 ball" },
+                    { rank: "2-o'rin", participant: "Dostonbek Ergashev", group: "201-guruh", score: "91 / 100 ball" },
+                    { rank: "3-o'rin", participant: "Kamola Ismoilova", group: "101-guruh", score: "87 / 100 ball" },
+                    { rank: "4-o'rin", participant: "Javohir Tursunov", group: "102-guruh", score: "84 / 100 ball" }
+                ],
+                questionsFileName: "Kuzgi_Matematika_Olimpiadasi_Savollar.txt",
+                questionsContent: "Kuzgi Matematika Olimpiadasi — Savollar:\n1. x^2 + y^2 + z^2 = 2(xy + yz + zx) tenglamani yeching.\n2. AB=13, BC=14, AC=15 uchburchak ichki aylana radiusini toping.",
+                answersFileName: "Kuzgi_Matematika_Olimpiadasi_Javoblar.txt",
+                answersContent: "Kuzgi Matematika Olimpiadasi — Javoblar:\n1-javob: x = y = z.\n2-javob: r = 4."
+            },
+            {
+                id: "comp-2",
+                type: "competition",
+                status: "past",
+                tag: "Musobaqa",
+                title: "\"Zakovat\" Litsey Kubogi",
+                dateTime: "5-dekabr 2026 • 15:00",
+                calYear: 2026, calMonth: 11, calDay: 5, calKind: "competition",
+                location: "Litsey majlislar zali",
+                language: "O'zbek tili",
+                responsible: "Ma'naviyat bo'limi va 208-guruh",
+                image: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=900&q=80",
+                summary: "16 ta jamoa o'rtasida o'tkazilgan mantiq va bilimdonlik bellashuvi.",
+                fullDescription: "Bellashuv 24 ta mantiqiy savoldan iborat 2 turda bo'lib o'tdi.",
+                judges: [
+                    { name: "Gulnora Mirzayeva", role: "Hakamlar hay'ati raisi" },
+                    { name: "Otabek Tursunov", role: "Hakamlar a'zosi" }
+                ],
+                results: [
+                    { rank: "1-o'rin", participant: "\"Evrika\" jamoasi", group: "201–202-guruhlar", score: "21 / 24 ochko" },
+                    { rank: "2-o'rin", participant: "\"Al-Xorazmiy\" jamoasi", group: "101–102-guruhlar", score: "18 / 24 ochko" },
+                    { rank: "3-o'rin", participant: "\"Renessans\" jamoasi", group: "208-guruh", score: "16 / 24 ochko" }
+                ],
+                questionsFileName: "Zakovat_Savollar.txt",
+                questionsContent: "Zakovat Litsey Kubogi — Savollar:\n1. Al-Xorazmiyning algebra atamasiga asos bo'lgan asari nomi?",
+                answersFileName: "Zakovat_Javoblar.txt",
+                answersContent: "Zakovat Litsey Kubogi — Javoblar:\n1. Al-jabr val-muqobala."
+            },
+            {
+                id: "ev-3",
+                type: "event",
+                status: "past",
+                tag: "Ekologiya",
+                title: "Ekologik tashabbus: \"Yashil litsey\" aksiyasi",
+                dateTime: "14-noyabr 2026 • 10:00",
+                calYear: 2026, calMonth: 10, calDay: 14, calKind: "event",
+                location: "Litsey bog'i va hovli hududi",
+                forWho: "Barcha guruh o'quvchilari va ustozlar",
+                language: "O'zbek tili",
+                responsible: "Tabiiy fanlar kafedrasi va 104-guruh",
+                image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=900&q=80",
+                summary: "Litsey hududiga 60 tup manzarali daraxt ko'chatlarini o'tqazish aksiyasi.",
+                fullDescription: "Har bir guruh o'ziga biriktirilgan hududga manzarali va mevali daraxt ko'chatlarini ekdi."
+            }
+        ];
+
+        const archiveData = [
+            { title: "Algebra va matematik analiz: Olimpiada masalalari to'plami", subject: "Matematika", type: "PDF Qo'llanma", size: "4.2 MB", date: "02.12.2026", author: "Prof. A. Raximov" },
+            { title: "Mexanika va molekulyar fizika bo'yicha laboratoriya daftarlari", subject: "Fizika", type: "PDF Konspekt", size: "3.1 MB", date: "25.11.2026", author: "O. Tursunov" },
+            { title: "Organik kimyo reaksiyalari jadvali va nazorat testlari", subject: "Kimyo", type: "DOCX Testlar", size: "1.9 MB", date: "18.11.2026", author: "N. Qodirova" },
+            { title: "Sitologiya va genetika: Kirish imtihonlari uchun qo'llanma", subject: "Biologiya", type: "PDF Qo'llanma", size: "2.7 MB", date: "14.11.2026", author: "N. Qodirova" },
+            { title: "IELTS Academic Writing Task 2 — 50 ta namunaviy insho", subject: "Ingliz tili", type: "PDF Kitobcha", size: "2.8 MB", date: "10.11.2026", author: "D. Sodiqova" },
+            { title: "O'zbekiston tarixi: Xronologik jadvallar va xaritalar", subject: "Tarix", type: "PDF Qo'llanma", size: "2.2 MB", date: "04.11.2026", author: "G. Mirzayeva" }
+        ];
+
+        // ==================== 4. TAQVIM (MONTHLY ACADEMIC CALENDAR ON HOME PAGE) ====================
+        let calYear = 2026;
+        let calMonth = 11; // 0-indexed: 11 = December 2026
+        let selectedCalDay = 18;
+
+        const extraAcademicEvents = [
+            { calYear: 2026, calMonth: 11, calDay: 12, calKind: "deadline", title: "Qishki oraliq nazorat haftaligi yakuni", time: "15:00", location: "Barcha o'quv xonalari", eventId: null },
+            { calYear: 2026, calMonth: 11, calDay: 28, calKind: "deadline", title: "1-semestr yakuniy reyting ballarini e'lon qilish", time: "12:00", location: "O'quv bo'limi", eventId: null },
+            { calYear: 2027, calMonth: 0, calDay: 11, calKind: "event", title: "2-semestr boshlanishi va umumiy yig'ilish", time: "08:30", location: "Litsey hovlisi", eventId: null },
+            { calYear: 2027, calMonth: 0, calDay: 20, calKind: "competition", title: "Qishki Fizika va IT Olimpiadasi", time: "10:00", location: "3-qavat laboratoriyalar", eventId: null }
+        ];
+
+        const monthNamesUz = ["Yanvar", "Fevral", "Mart", "Aprel", "May", "Iyun", "Iyul", "Avgust", "Sentabr", "Oktabr", "Noyabr", "Dekabr"];
+        const monthNamesRu = ["Январь", "Февраль", "Март", "Апрель", "Май", "Июнь", "Июль", "Август", "Сентябрь", "Октябрь", "Ноябрь", "Декабрь"];
+        const monthNamesEn = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+        function getAllCalendarItems() {
+            const mapped = eventsAndCompsData.map(ev => ({
+                calYear: ev.calYear,
+                calMonth: ev.calMonth,
+                calDay: ev.calDay,
+                calKind: ev.calKind,
+                title: ev.title,
+                time: ev.dateTime,
+                location: ev.location,
+                eventId: ev.id
+            }));
+            return [...mapped, ...extraAcademicEvents];
+        }
+
+        function changeCalendarMonth(delta) {
+            calMonth += delta;
+            if (calMonth > 11) {
+                calMonth = 0;
+                calYear++;
+            } else if (calMonth < 0) {
+                calMonth = 11;
+                calYear--;
+            }
+            selectedCalDay = 1;
+            renderCalendar();
+        }
+
+        function selectCalendarDay(day) {
+            selectedCalDay = day;
+            renderCalendar();
+        }
+
+        function renderCalendar() {
+            const monthNames = currentLang === 'ru' ? monthNamesRu : (currentLang === 'en' ? monthNamesEn : monthNamesUz);
+            const labelEl = document.getElementById('calendar-month-label');
+            if (labelEl) labelEl.textContent = `${monthNames[calMonth]} ${calYear}`;
+
+            const grid = document.getElementById('calendar-days-grid');
+            if (!grid) return;
+
+            const firstDayOfMonth = new Date(calYear, calMonth, 1).getDay(); // 0=Sun
+            const startOffset = (firstDayOfMonth + 6) % 7; // Convert to Mon=0
+            const daysInMonth = new Date(calYear, calMonth + 1, 0).getDate();
+            const allItems = getAllCalendarItems();
+
+            let cellsHtml = '';
+            for (let i = 0; i < startOffset; i++) {
+                cellsHtml += `<div class="h-11 sm:h-12 rounded-xl"></div>`;
+            }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dayEvents = allItems.filter(it => it.calYear === calYear && it.calMonth === calMonth && it.calDay === d);
+                const isSelected = d === selectedCalDay;
+                const isToday = (calYear === 2026 && calMonth === 11 && d === 12);
+
+                const dotsHtml = dayEvents.slice(0, 3).map(ev => {
+                    const dotColor = ev.calKind === 'competition' ? 'bg-earth-500' : (ev.calKind === 'deadline' ? 'bg-sky-500' : 'bg-sage-600 dark:bg-sage-400');
+                    return `<span class="w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-white dark:bg-darkbg' : dotColor}"></span>`;
+                }).join('');
+
+                cellsHtml += `
+                    <button onclick="selectCalendarDay(${d})" class="h-11 sm:h-12 rounded-xl flex flex-col items-center justify-center gap-1 text-xs sm:text-sm font-semibold transition-all cursor-pointer relative ${
+                        isSelected
+                            ? 'bg-sage-600 dark:bg-sage-400 text-white dark:text-darkbg shadow-md scale-[1.03]'
+                            : isToday
+                                ? 'bg-sage-100 dark:bg-darktint text-sage-800 dark:text-sage-200 border border-sage-600/40'
+                                : 'bg-lightbg dark:bg-darkbg hover:bg-lighttint dark:hover:bg-darktint border border-transparent hover:border-lightborder dark:hover:border-darkborder'
+                    }">
+                        <span>${d}</span>
+                        <span class="flex items-center gap-0.5 h-1.5">${dotsHtml}</span>
+                    </button>
+                `;
+            }
+            grid.innerHTML = cellsHtml;
+
+            // Update Selected Day Details Panel
+            const dateTitle = document.getElementById('calendar-selected-date-title');
+            if (dateTitle) dateTitle.textContent = `${selectedCalDay}-${monthNames[calMonth].toLowerCase()}, ${calYear}`;
+
+            const listEl = document.getElementById('calendar-day-events-list');
+            const selectedItems = allItems.filter(it => it.calYear === calYear && it.calMonth === calMonth && it.calDay === selectedCalDay);
+
+            if (selectedItems.length === 0) {
+                listEl.innerHTML = `
+                    <div class="p-4 rounded-xl bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder text-xs text-lightmuted dark:text-darkmuted flex items-center gap-2.5">
+                        <i data-lucide="coffee" class="w-4 h-4 text-sage-600 dark:text-sage-400 shrink-0"></i>
+                        <span>Ushbu kunda qo'shimcha tadbir rejalashtirilmagan. Oddiy dars jadvali amal qiladi.</span>
+                    </div>
+                `;
+            } else {
+                listEl.innerHTML = selectedItems.map(it => {
+                    const badgeLabel = it.calKind === 'competition' ? 'Musobaqa' : (it.calKind === 'deadline' ? "O'quv muddati" : 'Tadbir');
+                    const badgeClass = it.calKind === 'competition'
+                        ? 'bg-earth-100 text-earth-700 dark:bg-earth-700/30 dark:text-earth-100'
+                        : 'bg-sage-100 text-sage-700 dark:bg-sage-800 dark:text-sage-200';
+                    return `
+                        <div class="p-4 rounded-xl bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder">
+                            <div class="flex items-center justify-between gap-2 mb-1.5">
+                                <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold ${badgeClass}">${badgeLabel}</span>
+                                <span class="text-[11px] font-medium text-lightmuted dark:text-darkmuted">${it.time}</span>
+                            </div>
+                            <h4 class="text-sm font-bold leading-snug">${it.title}</h4>
+                            <p class="text-xs text-lightmuted dark:text-darkmuted mt-1 flex items-center gap-1">
+                                <i data-lucide="map-pin" class="w-3 h-3 shrink-0"></i> ${it.location}
+                            </p>
+                            ${it.eventId ? `
+                                <button onclick="openEventDetailPage('${it.eventId}')" class="mt-3 inline-flex items-center gap-1 text-xs font-bold text-sage-600 dark:text-sage-400 hover:underline cursor-pointer">
+                                    <span>Sahifaga o'tish</span>
+                                    <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                                </button>
+                            ` : ''}
+                        </div>
+                    `;
+                }).join('');
+            }
+            lucide.createIcons();
+        }
+
+        // ==================== 5. NAVIGATION & MOBILE RIGHT-SIDE DRAWER ====================
+        let navigationStack = [{ view: 'home' }];
+        let activeAboutTab = 'general';
+        let activeGroupCourse = 'all';
+        let activeStudentFilter = 'Barchasi';
+        let activeEventTypeFilter = 'all';
+        let activeEventStatusFilter = 'all';
+        let activeArchiveSubject = 'Barchasi';
+
+        function navigateTo(viewName, params = {}, pushHistory = true) {
+            if (pushHistory) {
+                const current = navigationStack[navigationStack.length - 1];
+                if (!current || current.view !== viewName || JSON.stringify(current.params) !== JSON.stringify(params)) {
+                    navigationStack.push({ view: viewName, params });
+                }
+            }
+
+            document.querySelectorAll('.page-view').forEach(sec => sec.classList.add('hidden'));
+            const target = document.getElementById(`view-${viewName}`);
+            if (target) {
+                target.classList.remove('hidden');
+                target.classList.remove('view-animate');
+                void target.offsetWidth;
+                target.classList.add('view-animate');
+            }
+
+            const primaryNavKey = (viewName === 'group-detail' || viewName === 'teacher-detail')
+                ? 'about'
+                : (viewName === 'event-detail' ? 'events' : viewName);
+
+            document.querySelectorAll('.nav-link').forEach(btn => {
+                const isMatch = btn.dataset.nav === primaryNavKey;
+                btn.className = isMatch
+                    ? "nav-link px-3.5 py-2 rounded-xl text-sm font-bold bg-sage-600 dark:bg-sage-400 text-white dark:text-darkbg shadow-xs transition-all whitespace-nowrap cursor-pointer inline-flex items-center gap-1.5"
+                    : "nav-link px-3.5 py-2 rounded-xl text-sm font-medium text-lightmuted dark:text-darkmuted hover:text-lightink dark:hover:text-darkink hover:bg-lighttint dark:hover:bg-darktint transition-all whitespace-nowrap cursor-pointer inline-flex items-center gap-1.5";
+            });
+
+            document.querySelectorAll('.drawer-nav-btn').forEach(btn => {
+                const isMatch = btn.dataset.drawerNav === primaryNavKey;
+                btn.className = isMatch
+                    ? "drawer-nav-btn w-full min-h-[48px] flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-bold bg-sage-600/15 text-sage-700 dark:text-sage-200 transition-all cursor-pointer"
+                    : "drawer-nav-btn w-full min-h-[48px] flex items-center gap-3 px-4 py-3.5 rounded-2xl text-sm font-semibold text-lightink dark:text-darkink hover:bg-lighttint dark:hover:bg-darktint transition-all cursor-pointer";
+            });
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            lucide.createIcons();
+        }
+
+        function goBack() {
+            if (navigationStack.length > 1) {
+                navigationStack.pop();
+                const prev = navigationStack[navigationStack.length - 1];
+                if (prev.view === 'group-detail' && prev.params?.groupId) {
+                    openGroupPage(prev.params.groupId, false);
+                } else if (prev.view === 'teacher-detail' && prev.params?.teacherId) {
+                    openTeacherPage(prev.params.teacherId, false);
+                } else if (prev.view === 'event-detail' && prev.params?.itemId) {
+                    openEventDetailPage(prev.params.itemId, false);
+                } else {
+                    navigateTo(prev.view, prev.params || {}, false);
+                }
+            } else {
+                navigateTo('home', {}, false);
+            }
+        }
+
+        function openMobileDrawer() {
+            document.getElementById('mobile-drawer-overlay').classList.add('open');
+            document.getElementById('mobile-drawer-panel').classList.add('open');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileDrawer() {
+            document.getElementById('mobile-drawer-overlay').classList.remove('open');
+            document.getElementById('mobile-drawer-panel').classList.remove('open');
+            document.body.style.overflow = '';
+        }
+
+        // ==================== 6. BIZ HAQIMIZDA: FILTERS, GROUPS, TEACHERS, STUDENTS ====================
+        function switchAboutFilter(tabName) {
+            activeAboutTab = tabName;
+            document.querySelectorAll('.about-filter-btn').forEach(btn => {
+                if (btn.dataset.aboutTab === tabName) {
+                    btn.className = "about-filter-btn px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-semibold bg-sage-600 dark:bg-sage-400 text-white dark:text-darkbg shadow-md transition-all whitespace-nowrap cursor-pointer";
+                } else {
+                    btn.className = "about-filter-btn px-4 sm:px-5 py-3 rounded-2xl text-xs sm:text-sm font-medium bg-lightcard dark:bg-darkcard text-lightmuted dark:text-darkmuted border border-lightborder dark:border-darkborder transition-all whitespace-nowrap cursor-pointer";
+                }
+            });
+
+            document.querySelectorAll('.about-panel').forEach(p => p.classList.add('hidden'));
+            const activePanel = document.getElementById(`about-panel-${tabName}`);
+            if (activePanel) {
+                activePanel.classList.remove('hidden');
+                activePanel.classList.remove('tab-animate');
+                void activePanel.offsetWidth;
+                activePanel.classList.add('tab-animate');
+            }
+            lucide.createIcons();
+        }
+
+        function filterGroups(course) {
+            activeGroupCourse = course;
+            document.querySelectorAll('.grp-tab').forEach(btn => {
+                btn.className = btn.dataset.grp === course
+                    ? "grp-tab px-3.5 py-2 rounded-lg text-xs font-semibold bg-lightcard dark:bg-darkcard shadow-2xs transition-all cursor-pointer"
+                    : "grp-tab px-3.5 py-2 rounded-lg text-xs font-medium text-lightmuted dark:text-darkmuted transition-all cursor-pointer";
+            });
+            renderGroups();
+        }
+
+        function renderGroups() {
+            const grid = document.getElementById('groups-grid');
+            const filtered = activeGroupCourse === 'all' ? groupsData : groupsData.filter(g => g.course === activeGroupCourse);
+
+            // Displays ONLY group number, field/direction, student count, and tutor name
+            grid.innerHTML = filtered.map(g => `
+                <button onclick="openGroupPage('${g.id}')" class="calm-card p-5 bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder hover:border-sage-600 dark:hover:border-sage-400 text-left flex flex-col justify-between group cursor-pointer w-full">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-3 py-1 rounded-lg bg-lighttint dark:bg-darktint text-sage-600 dark:text-sage-400 font-display font-bold text-sm group-hover:bg-sage-600 group-hover:text-white transition-colors">
+                                ${g.num}
+                            </span>
+                            <span class="text-xs font-medium text-lightmuted dark:text-darkmuted flex items-center gap-1">
+                                <i data-lucide="users" class="w-3.5 h-3.5 text-sage-600 dark:text-sage-400"></i>
+                                ${g.studentsCount} nafar
+                            </span>
+                        </div>
+                        <p class="text-sm font-bold leading-snug mb-3">${g.field}</p>
+                    </div>
+                    <div class="pt-3 border-t border-lightborder dark:border-darkborder flex items-center justify-between gap-2 text-xs text-lightmuted dark:text-darkmuted">
+                        <span class="truncate">Tyutor: <strong class="font-semibold text-lightink dark:text-darkink">${g.tutor}</strong></span>
+                        <i data-lucide="chevron-right" class="w-4 h-4 shrink-0 group-hover:translate-x-0.5 transition-transform"></i>
+                    </div>
+                </button>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        // Dedicated Group Info Page with Internal Smooth Accordions & Redesigned TOP-3 Students Table
+        function openGroupPage(groupId, pushHistory = true) {
+            const group = groupsData.find(g => g.id === groupId);
+            if (!group) return;
+
+            const container = document.getElementById('group-detail-content');
+            container.innerHTML = `
+                <!-- Spacious Relaxing Group Header with Clickable Tutor Link -->
+                <div class="calm-card p-6 sm:p-9 bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder mb-6">
+                    <div class="flex flex-wrap items-center gap-2.5 mb-3">
+                        <span class="px-3.5 py-1 rounded-full bg-sage-100 dark:bg-sage-800 text-sage-800 dark:text-sage-200 text-xs font-bold">${group.course}-kurs</span>
+                        <span class="px-3.5 py-1 rounded-full bg-lighttint dark:bg-darktint text-lightmuted dark:text-darkmuted text-xs font-semibold">${group.field}</span>
+                        <span class="px-3.5 py-1 rounded-full bg-lighttint dark:bg-darktint text-lightmuted dark:text-darkmuted text-xs font-semibold">${group.studentsCount} nafar o'quvchi</span>
+                    </div>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold mb-3">${group.num}</h1>
+
+                    <div class="flex flex-wrap items-center gap-2 text-sm text-lightmuted dark:text-darkmuted pt-1">
+                        <span>Guruh tyutori:</span>
+                        <button onclick="openTeacherPage('${group.tutorId}')" class="inline-flex items-center gap-1.5 font-bold text-sage-600 dark:text-sage-400 underline decoration-sage-600/40 underline-offset-4 hover:text-sage-700 transition-colors cursor-pointer">
+                            <span>${group.tutor}</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Certificates & Participated Competitions Cards (Expand INSIDE the Box) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
+                    <!-- 1. Sertifikatlar Box -->
+                    <div class="rounded-3xl bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder p-5 sm:p-6 shadow-2xs">
+                        <button onclick="toggleInternalAccordion('acc-certs')" class="w-full flex items-center justify-between gap-3 text-left cursor-pointer">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-2xl bg-sage-100 dark:bg-darktint text-sage-600 dark:text-sage-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="award" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-bold">Sertifikatlar</h3>
+                                    <p class="text-xs text-lightmuted dark:text-darkmuted mt-0.5">${group.certificatesList.length} ta rasmiy sertifikat</p>
+                                </div>
+                            </div>
+                            <span class="w-9 h-9 rounded-xl bg-lighttint dark:bg-darktint flex items-center justify-center">
+                                <i data-lucide="chevron-down" id="icon-acc-certs" class="w-4 h-4 transition-transform duration-300"></i>
+                            </span>
+                        </button>
+
+                        <div id="acc-certs" class="accordion-body">
+                            <div class="accordion-inner space-y-3 pt-2 border-t border-lightborder dark:border-darkborder">
+                                ${group.certificatesList.map(c => `
+                                    <div class="p-3.5 rounded-2xl bg-lighttint dark:bg-darktint border border-lightborder dark:border-darkborder flex items-start justify-between gap-3">
+                                        <div>
+                                            <p class="text-sm font-bold">${c.student}</p>
+                                            <p class="text-xs font-semibold text-sage-600 dark:text-sage-400 mt-0.5">${c.score}</p>
+                                            <p class="text-xs text-lightmuted dark:text-darkmuted mt-1">${c.title}</p>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-full bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder text-[11px] font-semibold shrink-0">
+                                            ${c.date}
+                                        </span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2. Qatnashilgan musobaqalar Box (ONLY competition name & rank achieved) -->
+                    <div class="rounded-3xl bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder p-5 sm:p-6 shadow-2xs">
+                        <button onclick="toggleInternalAccordion('acc-comps')" class="w-full flex items-center justify-between gap-3 text-left cursor-pointer">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-2xl bg-sage-100 dark:bg-darktint text-sage-600 dark:text-sage-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="trophy" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-base font-bold">Qatnashilgan musobaqalar</h3>
+                                    <p class="text-xs text-lightmuted dark:text-darkmuted mt-0.5">${group.competitionsList.length} ta musobaqa natijasi</p>
+                                </div>
+                            </div>
+                            <span class="w-9 h-9 rounded-xl bg-lighttint dark:bg-darktint flex items-center justify-center">
+                                <i data-lucide="chevron-down" id="icon-acc-comps" class="w-4 h-4 transition-transform duration-300"></i>
+                            </span>
+                        </button>
+
+                        <div id="acc-comps" class="accordion-body">
+                            <div class="accordion-inner space-y-2.5 pt-2 border-t border-lightborder dark:border-darkborder">
+                                ${group.competitionsList.map(comp => `
+                                    <div class="p-3.5 rounded-2xl bg-lighttint dark:bg-darktint border border-lightborder dark:border-darkborder flex items-center justify-between gap-3">
+                                        <p class="text-sm font-bold">${comp.name}</p>
+                                        <span class="px-3 py-1 rounded-xl bg-sage-600 dark:bg-sage-400 text-white dark:text-darkbg text-xs font-bold shrink-0">
+                                            ${comp.rank}
+                                        </span>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- REDESIGNED TOP-3 STUDENTS LEADERBOARD (Clean, Warm Soft-Amber/Cream, Easy to Scan on Phones) -->
+                <div class="rounded-3xl bg-[#FDF8EA] dark:bg-[#262318] border border-earth-500/30 p-5 sm:p-7 shadow-2xs">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-9 h-9 rounded-xl bg-earth-500/20 text-earth-700 dark:text-earth-100 flex items-center justify-center">
+                                <i data-lucide="medal" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h2 class="text-base sm:text-lg font-extrabold">${group.num} — TOP-3 o'quvchilar</h2>
+                                <p class="text-xs text-lightmuted dark:text-darkmuted">Semestr reytingi bo'yicha yetakchilar</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        ${group.top3.map(st => {
+                            const rankBadgeStyle = st.rank === 1
+                                ? 'bg-amber-500 text-white'
+                                : st.rank === 2
+                                    ? 'bg-slate-500 text-white'
+                                    : 'bg-earth-700 text-white';
+                            return `
+                                <div class="p-3.5 sm:p-4 rounded-2xl bg-white/90 dark:bg-darkcard/90 border border-earth-500/20 flex items-center justify-between gap-3">
+                                    <div class="flex items-center gap-3 min-w-0">
+                                        <span class="px-2.5 py-1 rounded-xl text-xs font-extrabold shrink-0 ${rankBadgeStyle}">
+                                            ${st.rank}-o'rin
+                                        </span>
+                                        <div class="min-w-0">
+                                            <p class="text-sm sm:text-base font-bold truncate">${st.name}</p>
+                                            <p class="text-xs text-lightmuted dark:text-darkmuted truncate">${st.specialty}</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-3 py-1.5 rounded-xl bg-[#FDF8EA] dark:bg-[#262318] border border-earth-500/30 text-xs sm:text-sm font-extrabold text-earth-700 dark:text-earth-100 shrink-0">
+                                        ${st.avgScore}
+                                    </span>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+
+            navigateTo('group-detail', { groupId }, pushHistory);
+        }
+
+        function toggleInternalAccordion(id) {
+            const el = document.getElementById(id);
+            const icon = document.getElementById(`icon-${id}`);
+            if (!el) return;
+            const isOpen = el.classList.toggle('open');
+            if (icon) {
+                icon.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+            }
+        }
+
+        // Teachers Cards (ONLY degree, certificates, and achievements — NO bio paragraph)
+        function renderTeachers() {
+            const grid = document.getElementById('teachers-grid');
+            grid.innerHTML = teachersData.map(t => `
+                <button onclick="openTeacherPage('${t.id}')" class="calm-card p-6 bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder hover:border-sage-600 dark:hover:border-sage-400 text-left flex flex-col justify-between group cursor-pointer w-full">
+                    <div>
+                        <div class="flex items-center gap-3.5 mb-4">
+                            <div class="w-12 h-12 rounded-2xl bg-lighttint dark:bg-darktint text-sage-600 dark:text-sage-400 font-display font-bold text-sm flex items-center justify-center shrink-0 group-hover:bg-sage-600 group-hover:text-white transition-colors">
+                                ${t.initials}
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-base leading-tight">${t.name}</h3>
+                                <span class="inline-block mt-1 px-2.5 py-0.5 rounded-lg bg-lighttint dark:bg-darktint text-xs font-semibold text-sage-600 dark:text-sage-400">
+                                    ${t.degree}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="space-y-2 text-xs text-lightmuted dark:text-darkmuted">
+                            <p class="flex items-start gap-2">
+                                <i data-lucide="award" class="w-4 h-4 text-sage-600 dark:text-sage-400 shrink-0 mt-0.5"></i>
+                                <span><strong class="text-lightink dark:text-darkink">Sertifikat:</strong> ${t.certificates[0]}</span>
+                            </p>
+                            <p class="flex items-start gap-2">
+                                <i data-lucide="star" class="w-4 h-4 text-sage-600 dark:text-sage-400 shrink-0 mt-0.5"></i>
+                                <span><strong class="text-lightink dark:text-darkink">Yutuq:</strong> ${t.successes[0]}</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-lightborder dark:border-darkborder flex items-center justify-between text-xs font-semibold text-sage-600 dark:text-sage-400">
+                        <span>Shaxsiy sahifani ochish</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function openTeacherPage(teacherId, pushHistory = true) {
+            const t = teachersData.find(item => item.id === teacherId);
+            if (!t) return;
+
+            const tutoredGroups = groupsData.filter(g => g.tutorId === teacherId);
+
+            const container = document.getElementById('teacher-detail-content');
+            container.innerHTML = `
+                <div class="calm-card p-6 sm:p-8 bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder mb-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-5 pb-6 border-b border-lightborder dark:border-darkborder">
+                        <div class="w-16 h-16 rounded-2xl bg-sage-600 dark:bg-sage-400 text-white dark:text-darkbg font-display font-extrabold text-xl flex items-center justify-center shrink-0">
+                            ${t.initials}
+                        </div>
+                        <div>
+                            <span class="inline-block px-3 py-1 rounded-full bg-lighttint dark:bg-darktint text-sage-600 dark:text-sage-400 text-xs font-bold mb-1.5">${t.subject}</span>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold">${t.name}</h1>
+                            <p class="text-sm text-lightmuted dark:text-darkmuted mt-1">${t.degree}</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 pt-6">
+                        <div class="p-4 rounded-2xl bg-lighttint dark:bg-darktint">
+                            <span class="text-[11px] font-semibold uppercase text-lightmuted dark:text-darkmuted">Yoshi</span>
+                            <p class="text-sm font-bold mt-1">${t.age}</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-lighttint dark:bg-darktint">
+                            <span class="text-[11px] font-semibold uppercase text-lightmuted dark:text-darkmuted">Millati</span>
+                            <p class="text-sm font-bold mt-1">${t.nationality}</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-lighttint dark:bg-darktint sm:col-span-2">
+                            <span class="text-[11px] font-semibold uppercase text-lightmuted dark:text-darkmuted">Biladigan tillari</span>
+                            <p class="text-sm font-bold mt-1">${t.languages.join(" • ")}</p>
+                        </div>
+                    </div>
+
+                    ${tutoredGroups.length > 0 ? `
+                        <div class="pt-5 mt-5 border-t border-lightborder dark:border-darkborder flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-semibold text-lightmuted dark:text-darkmuted">Tyutorlik guruhlari:</span>
+                            ${tutoredGroups.map(g => `
+                                <button onclick="openGroupPage('${g.id}')" class="px-3 py-1.5 rounded-xl bg-sage-100 dark:bg-darktint text-sage-700 dark:text-sage-300 text-xs font-bold hover:bg-sage-600 hover:text-white transition-colors cursor-pointer">
+                                    ${g.num}
+                                </button>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="calm-card p-6 bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder">
+                        <h2 class="text-base sm:text-lg font-bold mb-4 flex items-center gap-2">
+                            <i data-lucide="award" class="w-5 h-5 text-sage-600 dark:text-sage-400"></i>
+                            <span>Sertifikatlari</span>
+                        </h2>
+                        <ul class="space-y-3">
+                            ${t.certificates.map(cert => `
+                                <li class="p-3.5 rounded-xl bg-lighttint dark:bg-darktint text-sm font-medium flex items-start gap-2.5">
+                                    <i data-lucide="check-circle-2" class="w-4 h-4 text-sage-600 dark:text-sage-400 shrink-0 mt-0.5"></i>
+                                    <span>${cert}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+
+                    <div class="calm-card p-6 bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder">
+                        <h2 class="text-base sm:text-lg font-bold mb-4 flex items-center gap-2">
+                            <i data-lucide="trophy" class="w-5 h-5 text-sage-600 dark:text-sage-400"></i>
+                            <span>Erishgan yutuqlari</span>
+                        </h2>
+                        <ul class="space-y-3">
+                            ${t.successes.map(suc => `
+                                <li class="p-3.5 rounded-xl bg-lighttint dark:bg-darktint text-sm font-medium flex items-start gap-2.5">
+                                    <i data-lucide="star" class="w-4 h-4 text-sage-600 dark:text-sage-400 shrink-0 mt-0.5"></i>
+                                    <span>${suc}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                </div>
+            `;
+
+            navigateTo('teacher-detail', { teacherId }, pushHistory);
+        }
+
+        function filterStudents(category) {
+            activeStudentFilter = category;
+            document.querySelectorAll('.st-pill').forEach(btn => {
+                btn.className = btn.dataset.filter === category
+                    ? "st-pill px-4 py-2 rounded-xl text-xs font-semibold bg-sage-600 dark:bg-sage-400 text-white dark:text-darkbg whitespace-nowrap cursor-pointer"
+                    : "st-pill px-4 py-2 rounded-xl text-xs font-medium bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder text-lightmuted dark:text-darkmuted whitespace-nowrap cursor-pointer";
+            });
+            renderStudents();
+        }
+
+        function renderStudents() {
+            const grid = document.getElementById('students-grid');
+            const filtered = activeStudentFilter === 'Barchasi' ? studentsData : studentsData.filter(s => s.category === activeStudentFilter);
+
+            grid.innerHTML = filtered.map(s => `
+                <div class="calm-card p-5 bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-3">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-lighttint dark:bg-darktint text-sage-600 dark:text-sage-400">
+                                ${s.category}
+                            </span>
+                            <button onclick="openGroupPage('${s.groupId}')" class="text-xs text-sage-600 dark:text-sage-400 hover:underline font-bold cursor-pointer">${s.group}</button>
+                        </div>
+                        <h3 class="text-base font-bold mb-1.5">${s.title}</h3>
+                        <p class="text-sm text-lightmuted dark:text-darkmuted leading-relaxed mb-4">${s.desc}</p>
+                    </div>
+                    <div class="pt-3 border-t border-lightborder dark:border-darkborder flex items-center gap-2.5">
+                        <div class="w-7 h-7 rounded-full bg-sage-100 dark:bg-darktint text-sage-700 dark:text-sage-300 flex items-center justify-center text-xs font-bold">
+                            ${s.name.charAt(0)}
+                        </div>
+                        <span class="text-xs font-semibold">${s.name}</span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== 7. TADBIR VA MUSOBAQALAR ====================
+        function setEventTypeFilter(type) {
+            activeEventTypeFilter = type;
+            document.querySelectorAll('.ev-type-btn').forEach(btn => {
+                btn.className = btn.dataset.evType === type
+                    ? "ev-type-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-lightcard dark:bg-darkcard shadow-2xs transition-all cursor-pointer"
+                    : "ev-type-btn px-3.5 py-2 rounded-xl text-xs font-medium text-lightmuted dark:text-darkmuted transition-all cursor-pointer";
+            });
+            renderEventsAndComps();
+        }
+
+        function setEventStatusFilter(status) {
+            activeEventStatusFilter = status;
+            document.querySelectorAll('.ev-status-btn').forEach(btn => {
+                btn.className = btn.dataset.evStatus === status
+                    ? "ev-status-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-sage-600 dark:bg-sage-400 text-white dark:text-darkbg shadow-2xs transition-all cursor-pointer"
+                    : "ev-status-btn px-3.5 py-2 rounded-xl text-xs font-medium text-lightmuted dark:text-darkmuted transition-all cursor-pointer";
+            });
+            renderEventsAndComps();
+        }
+
+        function renderEventsAndComps() {
+            const grid = document.getElementById('events-grid');
+            const filtered = eventsAndCompsData.filter(item => {
+                const matchType = activeEventTypeFilter === 'all' || item.type === activeEventTypeFilter;
+                const matchStatus = activeEventStatusFilter === 'all' || item.status === activeEventStatusFilter;
+                return matchType && matchStatus;
+            });
+
+            grid.innerHTML = filtered.map(item => {
+                const isPast = item.status === 'past';
+                const statusBadge = isPast
+                    ? `<span class="px-3 py-1 rounded-full text-xs font-bold bg-black/80 text-white backdrop-blur-xs">O'tkazilgan</span>`
+                    : `<span class="px-3 py-1 rounded-full text-xs font-bold bg-sage-600 text-white shadow-xs">Kutilayotgan</span>`;
+
+                return `
+                    <article onclick="openEventDetailPage('${item.id}')" class="calm-card overflow-hidden flex flex-col justify-between bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder hover:border-sage-600 cursor-pointer group">
+                        <div>
+                            <div class="relative h-48 w-full bg-lighttint dark:bg-darktint overflow-hidden">
+                                <img src="${item.image}" alt="${item.title}" onerror="this.src='https://placehold.co/800x500/E3EBE0/2D4E38?text=Tadbir'" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                                <div class="absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between gap-2">
+                                    ${statusBadge}
+                                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/95 text-lightink shadow-xs">
+                                        ${item.tag}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div class="p-5 sm:p-6 pb-4">
+                                <div class="text-xs font-semibold text-sage-600 dark:text-sage-400 mb-1.5 flex items-center gap-1.5">
+                                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+                                    <span>${item.dateTime}</span>
+                                </div>
+                                <h3 class="text-base sm:text-lg font-bold mb-2 leading-snug group-hover:text-sage-600 dark:group-hover:text-sage-400 transition-colors">${item.title}</h3>
+                                <p class="text-xs sm:text-sm text-lightmuted dark:text-darkmuted leading-relaxed line-clamp-2">${item.summary}</p>
+                            </div>
+                        </div>
+
+                        <div class="px-5 sm:px-6 py-3.5 border-t border-lightborder dark:border-darkborder flex items-center justify-between gap-2 bg-lighttint/60 dark:bg-darktint/60">
+                            <span class="text-xs text-lightmuted dark:text-darkmuted truncate">${item.location}</span>
+                            <span class="shrink-0 text-xs font-bold text-sage-600 dark:text-sage-400 inline-flex items-center gap-1">
+                                Batafsil <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+                            </span>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        function openEventDetailPage(itemId, pushHistory = true) {
+            const item = eventsAndCompsData.find(el => el.id === itemId);
+            if (!item) return;
+
+            const isPast = item.status === 'past';
+            const isCompetition = item.type === 'competition';
+
+            let competitionBlocksHtml = '';
+            if (isCompetition) {
+                competitionBlocksHtml = `
+                    <!-- Hakamlar hay'ati -->
+                    <div class="calm-card p-6 bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder mb-6">
+                        <h3 class="text-base sm:text-lg font-bold mb-4 flex items-center gap-2">
+                            <i data-lucide="shield-check" class="w-5 h-5 text-sage-600 dark:text-sage-400"></i>
+                            <span>Hakamlar hay'ati</span>
+                        </h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                            ${item.judges.map(j => `
+                                <div class="p-4 rounded-2xl bg-lighttint dark:bg-darktint">
+                                    <p class="text-sm font-bold">${j.name}</p>
+                                    <p class="text-xs text-lightmuted dark:text-darkmuted mt-1">${j.role}</p>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Mobile-Friendly Results Cards (No horizontal scrolling) -->
+                    <div class="calm-card p-6 bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder mb-6">
+                        <h3 class="text-base sm:text-lg font-bold mb-4 flex items-center gap-2">
+                            <i data-lucide="trophy" class="w-5 h-5 text-sage-600 dark:text-sage-400"></i>
+                            <span>Ishtirokchilar va natijalar</span>
+                        </h3>
+                        <div class="space-y-3">
+                            ${item.results.map(r => `
+                                <div class="p-4 rounded-2xl bg-lighttint dark:bg-darktint flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+                                    <div class="flex items-center gap-3">
+                                        <span class="px-3 py-1 rounded-xl bg-sage-600 dark:bg-sage-400 text-white dark:text-darkbg text-xs font-bold shrink-0">
+                                            ${r.rank}
+                                        </span>
+                                        <div>
+                                            <p class="text-sm font-bold">${r.participant}</p>
+                                            <p class="text-xs text-lightmuted dark:text-darkmuted">${r.group}</p>
+                                        </div>
+                                    </div>
+                                    <span class="text-xs sm:text-sm font-extrabold text-sage-600 dark:text-sage-400 sm:text-right">
+                                        ${r.score}
+                                    </span>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <!-- Bottom Download Buttons: Savollarni yuklab olish & Javoblarni yuklab olish -->
+                    <div class="calm-card p-6 bg-lighttint dark:bg-darktint border border-lightborder dark:border-darkborder flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+                        <div>
+                            <h4 class="text-sm sm:text-base font-bold">Musobaqa materiallari</h4>
+                            <p class="text-xs text-lightmuted dark:text-darkmuted mt-0.5">Savollar va to'g'ri javoblar fayllarini yuklab oling.</p>
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-3">
+                            <button onclick="downloadCompetitionDoc('${item.id}', 'questions')" class="px-5 py-3 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs sm:text-sm font-semibold transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
+                                <i data-lucide="file-question" class="w-4 h-4"></i>
+                                <span>Savollarni yuklab olish</span>
+                            </button>
+                            <button onclick="downloadCompetitionDoc('${item.id}', 'answers')" class="px-5 py-3 rounded-xl bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder text-xs sm:text-sm font-semibold transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
+                                <i data-lucide="file-check-2" class="w-4 h-4 text-sage-600 dark:text-sage-400"></i>
+                                <span>Javoblarni yuklab olish</span>
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const container = document.getElementById('event-detail-content');
+            container.innerHTML = `
+                <div class="calm-card overflow-hidden bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder mb-6">
+                    <div class="relative h-56 sm:h-72 w-full">
+                        <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover">
+                        <div class="absolute top-4 left-4 flex items-center gap-2">
+                            <span class="px-3.5 py-1 rounded-full text-xs font-bold ${isPast ? 'bg-black/80 text-white' : 'bg-sage-600 text-white'}">
+                                ${isPast ? "O'tkazilgan" : "Kutilayotgan"}
+                            </span>
+                            <span class="px-3.5 py-1 rounded-full text-xs font-semibold bg-white/95 text-lightink">
+                                ${item.tag}
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8">
+                        <h1 class="text-2xl sm:text-3xl font-extrabold mb-5">${item.title}</h1>
+
+                        <!-- Summary Box (Omits "Kimlar uchun" for Competitions) -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 p-4 sm:p-5 rounded-2xl bg-lighttint dark:bg-darktint mb-6">
+                            <div class="flex items-start gap-2.5">
+                                <i data-lucide="calendar-clock" class="w-4 h-4 text-sage-600 dark:text-sage-400 mt-0.5 shrink-0"></i>
+                                <div>
+                                    <span class="block text-[11px] font-semibold text-lightmuted dark:text-darkmuted uppercase">Sana va vaqt</span>
+                                    <span class="text-xs sm:text-sm font-bold">${item.dateTime}</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-2.5">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-sage-600 dark:text-sage-400 mt-0.5 shrink-0"></i>
+                                <div>
+                                    <span class="block text-[11px] font-semibold text-lightmuted dark:text-darkmuted uppercase">Manzil</span>
+                                    <span class="text-xs sm:text-sm font-bold">${item.location}</span>
+                                </div>
+                            </div>
+
+                            ${!isCompetition ? `
+                                <div class="flex items-start gap-2.5">
+                                    <i data-lucide="users" class="w-4 h-4 text-sage-600 dark:text-sage-400 mt-0.5 shrink-0"></i>
+                                    <div>
+                                        <span class="block text-[11px] font-semibold text-lightmuted dark:text-darkmuted uppercase">Kimlar uchun</span>
+                                        <span class="text-xs sm:text-sm font-bold">${item.forWho}</span>
+                                    </div>
+                                </div>
+                            ` : ''}
+
+                            <div class="flex items-start gap-2.5">
+                                <i data-lucide="globe" class="w-4 h-4 text-sage-600 dark:text-sage-400 mt-0.5 shrink-0"></i>
+                                <div>
+                                    <span class="block text-[11px] font-semibold text-lightmuted dark:text-darkmuted uppercase">Til</span>
+                                    <span class="text-xs sm:text-sm font-bold">${item.language}</span>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-2.5">
+                                <i data-lucide="user-check" class="w-4 h-4 text-sage-600 dark:text-sage-400 mt-0.5 shrink-0"></i>
+                                <div>
+                                    <span class="block text-[11px] font-semibold text-lightmuted dark:text-darkmuted uppercase">Mas'ul tashkilotchi</span>
+                                    <span class="text-xs sm:text-sm font-bold">${item.responsible}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <p class="text-sm sm:text-base text-lightmuted dark:text-darkmuted leading-relaxed">${item.fullDescription}</p>
+                    </div>
+                </div>
+
+                ${competitionBlocksHtml}
+            `;
+
+            navigateTo('event-detail', { itemId }, pushHistory);
+        }
+
+        function downloadCompetitionDoc(itemId, docType) {
+            const item = eventsAndCompsData.find(el => el.id === itemId);
+            if (!item) return;
+            const fileName = docType === 'questions' ? item.questionsFileName : item.answersFileName;
+            const textContent = docType === 'questions' ? item.questionsContent : item.answersContent;
+
+            try {
+                const blob = new Blob([textContent], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = fileName;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            } catch (e) {}
+            showToast(`"${fileName}" yuklab olindi!`);
+        }
+
+        // ==================== 8. KUTUBXONA (LIBRARY) ====================
+        function filterArchiveSubject(subj) {
+            activeArchiveSubject = subj;
+            document.querySelectorAll('.arc-pill').forEach(btn => {
+                btn.className = btn.dataset.subj === subj
+                    ? "arc-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-sage-600 dark:bg-sage-400 text-white dark:text-darkbg whitespace-nowrap transition-all cursor-pointer"
+                    : "arc-pill px-4 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder text-lightmuted dark:text-darkmuted whitespace-nowrap transition-all cursor-pointer";
+            });
+            renderArchive();
+        }
+
+        function renderArchive() {
+            const query = document.getElementById('archive-search').value.toLowerCase().trim();
+            const grid = document.getElementById('archive-grid');
+
+            const filtered = archiveData.filter(item => {
+                const matchSubj = activeArchiveSubject === 'Barchasi' || item.subject === activeArchiveSubject;
+                const matchText = item.title.toLowerCase().includes(query) || item.subject.toLowerCase().includes(query) || item.author.toLowerCase().includes(query);
+                return matchSubj && matchText;
+            });
+
+            grid.innerHTML = filtered.map((item, idx) => `
+                <div class="calm-card p-5 bg-lightcard dark:bg-darkcard border border-lightborder dark:border-darkborder flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-lighttint dark:bg-darktint text-sage-600 dark:text-sage-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="file-text" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2 mb-1">
+                                <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-lighttint dark:bg-darktint">${item.subject}</span>
+                                <span class="text-[11px] text-lightmuted dark:text-darkmuted">${item.type} • ${item.size}</span>
+                            </div>
+                            <h3 class="text-sm sm:text-base font-bold leading-snug">${item.title}</h3>
+                            <p class="text-xs text-lightmuted dark:text-darkmuted mt-1">${item.author} • ${item.date}</p>
+                        </div>
+                    </div>
+                    <button onclick="downloadLibraryItem('${item.title.replace(/'/g, '')}', '${item.subject}', '${item.author}')" class="shrink-0 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold transition-all cursor-pointer">
+                        <i data-lucide="download" class="w-4 h-4"></i>
+                        <span>Yuklab olish</span>
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function downloadLibraryItem(title, subject, author) {
+            try {
+                const content = `Toshkent Ixtisoslashtirilgan Akademik Litsey — Elektron Kutubxona\nFan: ${subject}\nMavzu: ${title}\nMuallif: ${author}\n`;
+                const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `${subject}_${title.slice(0, 24).replace(/\s+/g, '_')}.txt`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+                URL.revokeObjectURL(url);
+            } catch (e) {}
+            showToast(`Yuklab olindi: ${title}`);
+        }
+
+        // ==================== 9. TOAST & INITIALIZATION ====================
+        let toastTimeout;
+        function showToast(msg) {
+            const box = document.getElementById('toast-box');
+            document.getElementById('toast-message').textContent = msg;
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                box.classList.add('hidden');
+                box.classList.remove('flex');
+            }, 3200);
+        }
+
+        // Close language dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const wrap = document.getElementById('lang-dropdown-wrapper');
+            if (wrap && !wrap.contains(e.target)) {
+                document.getElementById('lang-menu').classList.add('hidden');
+            }
+        });
+
+        window.addEventListener('DOMContentLoaded', () => {
+            initTheme();
+            setLanguage(currentLang);
+            renderCalendar();
+            renderGroups();
+            renderTeachers();
+            renderStudents();
+            renderEventsAndComps();
+            renderArchive();
+            navigateTo('home', {}, false);
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
