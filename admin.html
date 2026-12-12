@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boshqaruv Paneli — Akademik Litsey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #F5F6F3;
+      --card: #FFFFFF;
+      --text: #222B27;
+      --text-muted: #5C6B64;
+      --primary: #4A7C59;
+      --primary-hover: #3B6548;
+      --primary-soft: rgba(74, 124, 89, 0.11);
+      --danger: #C94A4A;
+      --border: #E1E4DD;
+      --shadow: 0 8px 24px rgba(34, 43, 39, 0.06);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 0.95rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .brand-badge {
+      background: var(--primary);
+      color: #fff;
+      padding: 0.35rem 0.6rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+    }
+
+    /* Auth Box */
+    .auth-wrapper {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 1.25rem;
+    }
+
+    .auth-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 2rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: var(--shadow);
+    }
+
+    .auth-card h1 {
+      font-size: 1.35rem;
+      margin-bottom: 0.35rem;
+    }
+
+    .auth-card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .alert-box {
+      background: #FFF6E5;
+      border: 1px solid #F0D290;
+      color: #785309;
+      padding: 0.85rem;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      background: var(--card);
+      color: var(--text);
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+    }
+
+    textarea {
+      min-height: 85px;
+      resize: vertical;
+    }
+
+    .btn {
+      padding: 0.72rem 1.15rem;
+      border-radius: 11px;
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-outline {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--text);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-danger {
+      background: rgba(201, 74, 74, 0.1);
+      color: var(--danger);
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .tab-btn {
+      padding: 0.6rem 1.05rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .panel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 1rem;
+    }
+
+    .list-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.9rem;
+      margin-bottom: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: #222B27;
+      color: #fff;
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: 0.25s ease;
+      z-index: 200;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 860px) {
+      .panel-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // SUPABASE SOZLAMALARI (index.html bilan bir xil kalitlarni kiriting)
+    // =========================================================================
+    const SUPABASE_URL = "https://nlyfshdtdtexwtsqrozq.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_aYcstU_of3wLxGVOKsaqNg_cmz8oS7K";
+    const STORAGE_BUCKET = "litsey-files";
+
+    const isConfigured =
+      typeof window.supabase !== "undefined" &&
+      SUPABASE_URL.startsWith("http") &&
+      SUPABASE_ANON_KEY.length > 20;
+
+    const sb = isConfigured
+      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+      : null;
+
+    const state = {
+      user: null,
+      tab: "events",
+      groups: [],
+      teachers: [],
+      events: [],
+      library: [],
+      calendar: [],
+      editingGroupId: null
+    };
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._t);
+      window._t = setTimeout(() => el.classList.remove("show"), 3000);
+    }
+
+    // =========================================================================
+    // AUTHENTICATION
+    // =========================================================================
+    async function checkSession() {
+      if (!sb) {
+        render();
+        return;
+      }
+      const { data } = await sb.auth.getSession();
+      state.user = data.session ? data.session.user : null;
+      if (state.user) await loadAllData();
+      render();
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      if (!sb) {
+        showToast("Avval SUPABASE_URL va SUPABASE_ANON_KEY ni kiriting!");
+        return;
+      }
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPass").value;
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        showToast("Xatolik: " + error.message);
+        return;
+      }
+      state.user = data.user;
+      showToast("Tizimga muvaffaqiyatli kirdingiz!");
+      await loadAllData();
+      render();
+    }
+
+    async function handleLogout() {
+      if (sb) await sb.auth.signOut();
+      state.user = null;
+      render();
+    }
+
+    // =========================================================================
+    // STORAGE FILE UPLOAD HELPER
+    // =========================================================================
+    async function uploadFile(fileInputId, folder) {
+      const input = document.getElementById(fileInputId);
+      if (!input || !input.files || !input.files[0]) return null;
+      const file = input.files[0];
+      const ext = file.name.split(".").pop();
+      const path = `${folder}/${Date.now()}_${Math.random().toString(36).slice(2, 7)}.${ext}`;
+      const { error } = await sb.storage.from(STORAGE_BUCKET).upload(path, file);
+      if (error) {
+        showToast("Fayl yuklashda xatolik: " + error.message);
+        return null;
+      }
+      const { data } = sb.storage.from(STORAGE_BUCKET).getPublicUrl(path);
+      return data.publicUrl;
+    }
+
+    // =========================================================================
+    // LOAD DATA FROM SUPABASE
+    // =========================================================================
+    async function loadAllData() {
+      const [g, t, e, l, c] = await Promise.all([
+        sb.from("litsey_groups").select("*").order("id"),
+        sb.from("litsey_teachers").select("*").order("name"),
+        sb.from("litsey_events").select("*").order("id", { ascending: false }),
+        sb.from("litsey_library").select("*").order("title"),
+        sb.from("litsey_calendar").select("*").order("event_date")
+      ]);
+      state.groups = g.data || [];
+      state.teachers = t.data || [];
+      state.events = e.data || [];
+      state.library = l.data || [];
+      state.calendar = c.data || [];
+    }
+
+    // =========================================================================
+    // SEED INITIAL DATA (ONE-CLICK SETUP FOR NEW DATABASE)
+    // =========================================================================
+    async function seedInitialData() {
+      showToast("Boshlang'ich ma'lumotlar yuklanmoqda...");
+      const teachers = [
+        {
+          id: "t1",
+          name: "Karimov Rustam Anvarovich",
+          subject: "Matematika",
+          degree: "Fizika-matematika fanlari nomzodi, dotsent",
+          age: 42,
+          nationality: "O'zbek",
+          languages: "O'zbek, Rus, Ingliz",
+          photo_url: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80",
+          certificates: ["Xalqaro matematika olimpiadasi treneri sertifikati", "Oliy toifali pedagog (2024)"],
+          successes: ["18 nafar shogirdi Respublika olimpiadasi g'olibi"]
+        },
+        {
+          id: "t2",
+          name: "Rahimova Dilnoza Shavkatovna",
+          subject: "Ingliz tili",
+          degree: "Filologiya fanlari bo'yicha falsafa doktori (PhD)",
+          age: 35,
+          nationality: "O'zbek",
+          languages: "O'zbek, Ingliz (C2), Nemis",
+          photo_url: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+          certificates: ["IELTS 8.5 (C2)", "Cambridge CELTA sertifikati"],
+          successes: ["O'quvchilarining 92% qismi IELTS 7.0+ natija qayd etgan"]
+        }
+      ];
+
+      const nums = ["101","102","103","104","105","106","107","108","201","202","203","204","205","206","207","208"];
+      const groups = nums.map((num, i) => ({
+        id: num,
+        course: num.startsWith("1") ? 1 : 2,
+        field: i % 2 === 0 ? "Aniq fanlar (Matematika - Fizika)" : "Aniq fanlar (Matematika - Ingliz tili)",
+        students_count: 25,
+        tutor_id: i % 2 === 0 ? "t1" : "t2",
+        tutor_name: i % 2 === 0 ? "Karimov Rustam" : "Rahimova Dilnoza",
+        certificates: [{ title: "IELTS Academic", student: "Azizov Sardor", score: "7.5 ball", date: "14.10.2026" }],
+        competitions: [{ name: "Litsey Matematika Kubogi", rank: "1-o'rin", year: "2026" }],
+        top3: [
+          { rank: 1, name: "Karimova Nilufar", achievement: "Respublika olimpiadasi sovrindori" },
+          { rank: 2, name: "Azizov Sardor", achievement: "Matematika milliy sertifikati A+" },
+          { rank: 3, name: "Usmonov Javohir", achievement: "SAT 1490 ball" }
+        ]
+      }));
+
+      await sb.from("litsey_teachers").upsert(teachers);
+      await sb.from("litsey_groups").upsert(groups);
+      await loadAllData();
+      render();
+      showToast("Boshlang'ich guruhlar va ustozlar yuklandi!");
+    }
+
+    // =========================================================================
+    // CRUD HANDLERS
+    // =========================================================================
+    async function saveEvent(e) {
+      e.preventDefault();
+      showToast("Saqlanmoqda...");
+      const uploadedImg = await uploadFile("evImgFile", "events");
+      const uploadedQ = await uploadFile("evQFile", "docs");
+      const uploadedA = await uploadFile("evAFile", "docs");
+
+      const judgesRaw = document.getElementById("evJudges").value.trim();
+      const statsRaw = document.getElementById("evStats").value.trim();
+
+      const payload = {
+        id: "ev_" + Date.now(),
+        type: document.getElementById("evType").value,
+        status: document.getElementById("evStatus").value,
+        title: document.getElementById("evTitle").value.trim(),
+        date_str: document.getElementById("evDate").value.trim(),
+        location: document.getElementById("evLocation").value.trim(),
+        audience: document.getElementById("evAudience").value.trim(),
+        language: document.getElementById("evLang").value.trim(),
+        organizer: document.getElementById("evOrg").value.trim(),
+        image_url:
+          uploadedImg ||
+          document.getElementById("evImgUrl").value.trim() ||
+          "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1200&q=80",
+        summary: document.getElementById("evSummary").value.trim(),
+        details: document.getElementById("evDetails").value.trim(),
+        judges: judgesRaw ? judgesRaw.split("\n").map((s) => s.trim()).filter(Boolean) : [],
+        stats: statsRaw
+          ? statsRaw.split("\n").map((line) => {
+              const [group = "", score = "", place = ""] = line.split("|").map((x) => x.trim());
+              return { group, score, place };
+            })
+          : [],
+        questions_url: uploadedQ || "",
+        answers_url: uploadedA || ""
+      };
+
+      const { error } = await sb.from("litsey_events").insert(payload);
+      if (error) return showToast("Xatolik: " + error.message);
+      await loadAllData();
+      render();
+      showToast("Tadbir/musobaqa qo'shildi!");
+    }
+
+    async function deleteRow(table, id) {
+      if (!confirm("Rostdan ham o'chirmoqchimisiz?")) return;
+      const { error } = await sb.from(table).delete().eq("id", id);
+      if (error) return showToast("Xatolik: " + error.message);
+      await loadAllData();
+      render();
+      showToast("O'chirildi!");
+    }
+
+    async function saveTeacher(e) {
+      e.preventDefault();
+      showToast("Saqlanmoqda...");
+      const photoUrl = await uploadFile("tchPhotoFile", "teachers");
+      const payload = {
+        id: "t_" + Date.now(),
+        name: document.getElementById("tchName").value.trim(),
+        subject: document.getElementById("tchSubject").value.trim(),
+        degree: document.getElementById("tchDegree").value.trim(),
+        age: parseInt(document.getElementById("tchAge").value || "35", 10),
+        nationality: document.getElementById("tchNat").value.trim() || "O'zbek",
+        languages: document.getElementById("tchLangs").value.trim(),
+        photo_url:
+          photoUrl ||
+          document.getElementById("tchPhotoUrl").value.trim() ||
+          "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80",
+        certificates: document.getElementById("tchCerts").value.split("\n").map((s) => s.trim()).filter(Boolean),
+        successes: document.getElementById("tchSucc").value.split("\n").map((s) => s.trim()).filter(Boolean)
+      };
+      const { error } = await sb.from("litsey_teachers").insert(payload);
+      if (error) return showToast("Xatolik: " + error.message);
+      await loadAllData();
+      render();
+      showToast("O'qituvchi qo'shildi!");
+    }
+
+    async function saveLibraryItem(e) {
+      e.preventDefault();
+      showToast("Fayl yuklanmoqda...");
+      const fileUrl = await uploadFile("libFile", "library");
+      const payload = {
+        id: "lib_" + Date.now(),
+        title: document.getElementById("libTitle").value.trim(),
+        subject: document.getElementById("libSubject").value.trim(),
+        course: document.getElementById("libCourse").value.trim(),
+        file_type: document.getElementById("libType").value.trim() || "PDF",
+        file_size: document.getElementById("libSize").value.trim() || "2.5 MB",
+        file_url: fileUrl || document.getElementById("libUrl").value.trim() || "#"
+      };
+      const { error } = await sb.from("litsey_library").insert(payload);
+      if (error) return showToast("Xatolik: " + error.message);
+      await loadAllData();
+      render();
+      showToast("Kutubxonaga qo'shildi!");
+    }
+
+    async function saveCalendarItem(e) {
+      e.preventDefault();
+      const payload = {
+        id: "cal_" + Date.now(),
+        event_date: document.getElementById("calDate").value,
+        title: document.getElementById("calTitle").value.trim(),
+        category: document.getElementById("calCat").value,
+        time_str: document.getElementById("calTime").value.trim(),
+        location: document.getElementById("calLoc").value.trim()
+      };
+      const { error } = await sb.from("litsey_calendar").insert(payload);
+      if (error) return showToast("Xatolik: " + error.message);
+      await loadAllData();
+      render();
+      showToast("Taqvimga qo'shildi!");
+    }
+
+    async function saveGroupEdit(e) {
+      e.preventDefault();
+      const id = document.getElementById("grpId").value.trim();
+      const top3Lines = document.getElementById("grpTop3").value.trim().split("\n").filter(Boolean);
+      const certLines = document.getElementById("grpCerts").value.trim().split("\n").filter(Boolean);
+      const compLines = document.getElementById("grpComps").value.trim().split("\n").filter(Boolean);
+
+      const payload = {
+        id,
+        course: id.startsWith("1") ? 1 : 2,
+        field: document.getElementById("grpField").value.trim(),
+        students_count: parseInt(document.getElementById("grpCount").value || "25", 10),
+        tutor_id: document.getElementById("grpTutorId").value.trim() || "t1",
+        tutor_name: document.getElementById("grpTutorName").value.trim(),
+        top3: top3Lines.map((line, idx) => {
+          const [name = "", achievement = ""] = line.split("|").map((x) => x.trim());
+          return { rank: idx + 1, name, achievement };
+        }),
+        certificates: certLines.map((line) => {
+          const [title = "", student = "", score = "", date = ""] = line.split("|").map((x) => x.trim());
+          return { title, student, score, date };
+        }),
+        competitions: compLines.map((line) => {
+          const [name = "", rank = "", year = "2026"] = line.split("|").map((x) => x.trim());
+          return { name, rank, year };
+        })
+      };
+
+      const { error } = await sb.from("litsey_groups").upsert(payload);
+      if (error) return showToast("Xatolik: " + error.message);
+      state.editingGroupId = null;
+      await loadAllData();
+      render();
+      showToast(`${id}-guruh saqlandi!`);
+    }
+
+    function editGroup(id) {
+      state.editingGroupId = id;
+      render();
+    }
+
+    // =========================================================================
+    // UI RENDERERS
+    // =========================================================================
+    function renderLogin() {
+      return `
+        <div class="auth-wrapper">
+          <div class="auth-card">
+            <div class="brand" style="margin-bottom:1rem;">
+              <span class="brand-badge">ADMIN</span>
+              <span>Akademik Litsey Boshqaruvi</span>
+            </div>
+            <h1>Tizimga kirish</h1>
+            <p>Sayt ma'lumotlarini tahrirlash uchun administrator hisobingizga kiring.</p>
+
+            ${
+              !isConfigured
+                ? `<div class="alert-box">
+                    <strong>Sozlash kerak:</strong> Ushbu fayl ichidagi <code>SUPABASE_URL</code> va <code>SUPABASE_ANON_KEY</code> qiymatlarini o'z Supabase loyihangiz kalitlari bilan almashtiring.
+                  </div>`
+                : ""
+            }
+
+            <form onsubmit="handleLogin(event)">
+              <div class="form-group">
+                <label>Administrator Email</label>
+                <input type="email" id="loginEmail" required placeholder="admin@litsey.uz" />
+              </div>
+              <div class="form-group">
+                <label>Parol</label>
+                <input type="password" id="loginPass" required placeholder="••••••••" />
+              </div>
+              <button type="submit" class="btn btn-primary" style="width:100%;">Kirish</button>
+            </form>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTabContent() {
+      if (state.tab === "events") {
+        return `
+          <div class="panel-grid">
+            <div class="card">
+              <h2>Yangi tadbir yoki musobaqa</h2>
+              <form onsubmit="saveEvent(event)">
+                <div class="form-group">
+                  <label>Turi</label>
+                  <select id="evType">
+                    <option value="event">Tadbir</option>
+                    <option value="competition">Musobaqa</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Holati</label>
+                  <select id="evStatus">
+                    <option value="upcoming">Kutilayotgan</option>
+                    <option value="past">O'tkazilgan</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Sarlavha</label>
+                  <input id="evTitle" required placeholder="Masalan: Qishki Matematika Olimpiadasi" />
+                </div>
+                <div class="form-group">
+                  <label>Sana va vaqt</label>
+                  <input id="evDate" required placeholder="20-dekabr, 2026 • 14:00" />
+                </div>
+                <div class="form-group">
+                  <label>Manzil</label>
+                  <input id="evLocation" required placeholder="Katta majlislar zali" />
+                </div>
+                <div class="form-group">
+                  <label>Kimlar uchun (faqat tadbirlar uchun)</label>
+                  <input id="evAudience" placeholder="1- va 2-kurs o'quvchilari" />
+                </div>
+                <div class="form-group">
+                  <label>Tili</label>
+                  <input id="evLang" value="O'zbek tili" />
+                </div>
+                <div class="form-group">
+                  <label>Mas'ul / Tashkilotchi guruh</label>
+                  <input id="evOrg" placeholder="Aniq fanlar kafedrasi / 201-guruh" />
+                </div>
+                <div class="form-group">
+                  <label>Muqova rasmi yuklash</label>
+                  <input type="file" id="evImgFile" accept="image/*" />
+                </div>
+                <div class="form-group">
+                  <label>Yoki rasm havolasi (URL)</label>
+                  <input id="evImgUrl" placeholder="https://..." />
+                </div>
+                <div class="form-group">
+                  <label>Qisqacha izoh</label>
+                  <textarea id="evSummary" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label>To'liq ma'lumot</label>
+                  <textarea id="evDetails" required></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Hakamlar hay'ati (har birini yangi qatordan yozing — musobaqa uchun)</label>
+                  <textarea id="evJudges" placeholder="Karimov Rustam&#10;Tursunov Bekzod"></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Jamoalar natijalari (Format: Guruh | Ball | O'rin)</label>
+                  <textarea id="evStats" placeholder="201-guruh | 94 ball | 1-o'rin&#10;101-guruh | 89 ball | 2-o'rin"></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Savollar fayli (PDF)</label>
+                  <input type="file" id="evQFile" accept=".pdf,.doc,.docx" />
+                </div>
+                <div class="form-group">
+                  <label>Javoblar fayli (PDF)</label>
+                  <input type="file" id="evAFile" accept=".pdf,.doc,.docx" />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Saqlash</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2>Mavjud tadbir va musobaqalar (${state.events.length})</h2>
+              ${state.events
+                .map(
+                  (ev) => `
+                <div class="list-item">
+                  <div>
+                    <strong>${ev.title}</strong>
+                    <div style="font-size:0.82rem;color:var(--text-muted);">${ev.date_str} • ${ev.type}</div>
+                  </div>
+                  <button class="btn btn-danger" onclick="deleteRow('litsey_events', '${ev.id}')">O'chirish</button>
+                </div>
+              `
+                )
+                .join("") || "<p style='color:var(--text-muted);'>Hozircha ma'lumot yo'q.</p>"}
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.tab === "groups") {
+        const g = state.groups.find((x) => x.id === state.editingGroupId);
+        const top3Text = g ? (g.top3 || []).map((s) => `${s.name} | ${s.achievement}`).join("\n") : "";
+        const certText = g ? (g.certificates || []).map((c) => `${c.title} | ${c.student} | ${c.score} | ${c.date}`).join("\n") : "";
+        const compText = g ? (g.competitions || []).map((c) => `${c.name} | ${c.rank} | ${c.year}`).join("\n") : "";
+
+        return `
+          <div class="panel-grid">
+            <div class="card">
+              <h2>${g ? g.id + "-guruhni tahrirlash" : "Guruh qo'shish / tahrirlash"}</h2>
+              <form onsubmit="saveGroupEdit(event)">
+                <div class="form-group">
+                  <label>Guruh raqami (masalan: 101)</label>
+                  <input id="grpId" required value="${g ? g.id : ""}" placeholder="101" />
+                </div>
+                <div class="form-group">
+                  <label>Yo'nalishi</label>
+                  <input id="grpField" required value="${g ? g.field : ""}" placeholder="Aniq fanlar (Matematika - Fizika)" />
+                </div>
+                <div class="form-group">
+                  <label>O'quvchilar soni</label>
+                  <input type="number" id="grpCount" required value="${g ? g.students_count : 25}" />
+                </div>
+                <div class="form-group">
+                  <label>Tyutor ID (O'qituvchi ID si)</label>
+                  <input id="grpTutorId" value="${g ? g.tutor_id : "t1"}" />
+                </div>
+                <div class="form-group">
+                  <label>Tyutor F.I.Sh</label>
+                  <input id="grpTutorName" required value="${g ? g.tutor_name : ""}" placeholder="Karimov Rustam" />
+                </div>
+                <div class="form-group">
+                  <label>TOP-3 O'quvchilar (Format: Ism Familiya | Yutug'i)</label>
+                  <textarea id="grpTop3" placeholder="Karimova Nilufar | IELTS 7.5&#10;Azizov Sardor | GPA 5.0">${top3Text}</textarea>
+                </div>
+                <div class="form-group">
+                  <label>Sertifikatlar (Format: Nomi | O'quvchi | Ball | Sana)</label>
+                  <textarea id="grpCerts" placeholder="IELTS Academic | Azizov Sardor | 7.5 ball | 14.10.2026">${certText}</textarea>
+                </div>
+                <div class="form-group">
+                  <label>Qatnashilgan musobaqalar (Format: Nomi | O'rin | Yil)</label>
+                  <textarea id="grpComps" placeholder="Litsey Matematika Kubogi | 1-o'rin | 2026">${compText}</textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Guruhni saqlash</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2>Guruhlar ro'yxati (${state.groups.length})</h2>
+              ${state.groups
+                .map(
+                  (grp) => `
+                <div class="list-item">
+                  <div>
+                    <strong>${grp.id}-guruh</strong>
+                    <div style="font-size:0.82rem;color:var(--text-muted);">${grp.field} • ${grp.students_count} o'quvchi</div>
+                  </div>
+                  <button class="btn btn-outline" onclick="editGroup('${grp.id}')">Tahrirlash</button>
+                </div>
+              `
+                )
+                .join("") || "<p style='color:var(--text-muted);'>Guruhlar topilmadi.</p>"}
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.tab === "teachers") {
+        return `
+          <div class="panel-grid">
+            <div class="card">
+              <h2>Yangi o'qituvchi qo'shish</h2>
+              <form onsubmit="saveTeacher(event)">
+                <div class="form-group">
+                  <label>F.I.Sh</label>
+                  <input id="tchName" required placeholder="Karimov Rustam Anvarovich" />
+                </div>
+                <div class="form-group">
+                  <label>Fani</label>
+                  <input id="tchSubject" required placeholder="Matematika" />
+                </div>
+                <div class="form-group">
+                  <label>Ilmiy darajasi / Toifasi</label>
+                  <input id="tchDegree" required placeholder="Oliy toifali pedagog" />
+                </div>
+                <div class="form-group">
+                  <label>Yoshi</label>
+                  <input type="number" id="tchAge" value="38" />
+                </div>
+                <div class="form-group">
+                  <label>Millati</label>
+                  <input id="tchNat" value="O'zbek" />
+                </div>
+                <div class="form-group">
+                  <label>Biladigan tillari</label>
+                  <input id="tchLangs" value="O'zbek, Rus, Ingliz" />
+                </div>
+                <div class="form-group">
+                  <label>Suratini yuklash</label>
+                  <input type="file" id="tchPhotoFile" accept="image/*" />
+                </div>
+                <div class="form-group">
+                  <label>Yoki rasm havolasi (URL)</label>
+                  <input id="tchPhotoUrl" placeholder="https://..." />
+                </div>
+                <div class="form-group">
+                  <label>Sertifikatlar (har birini yangi qatordan)</label>
+                  <textarea id="tchCerts"></textarea>
+                </div>
+                <div class="form-group">
+                  <label>Yutuqlari (har birini yangi qatordan)</label>
+                  <textarea id="tchSucc"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Saqlash</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2>O'qituvchilar (${state.teachers.length})</h2>
+              ${state.teachers
+                .map(
+                  (tch) => `
+                <div class="list-item">
+                  <div>
+                    <strong>${tch.name}</strong>
+                    <div style="font-size:0.82rem;color:var(--text-muted);">${tch.subject} • ${tch.degree}</div>
+                  </div>
+                  <button class="btn btn-danger" onclick="deleteRow('litsey_teachers', '${tch.id}')">O'chirish</button>
+                </div>
+              `
+                )
+                .join("") || "<p style='color:var(--text-muted);'>Ro'yxat bo'sh.</p>"}
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.tab === "library") {
+        return `
+          <div class="panel-grid">
+            <div class="card">
+              <h2>Kutubxonaga fayl qo'shish</h2>
+              <form onsubmit="saveLibraryItem(event)">
+                <div class="form-group">
+                  <label>Kitob yoki qo'llanma nomi</label>
+                  <input id="libTitle" required placeholder="Oliy matematika masalalar to'plami" />
+                </div>
+                <div class="form-group">
+                  <label>Fan nomi</label>
+                  <input id="libSubject" required placeholder="Matematika" />
+                </div>
+                <div class="form-group">
+                  <label>Kurs</label>
+                  <input id="libCourse" value="1–2 kurs" />
+                </div>
+                <div class="form-group">
+                  <label>Fayl turi va hajmi</label>
+                  <div style="display:flex;gap:0.5rem;">
+                    <input id="libType" value="PDF" />
+                    <input id="libSize" value="3.2 MB" />
+                  </div>
+                </div>
+                <div class="form-group">
+                  <label>Fayl yuklash (PDF/DOCX)</label>
+                  <input type="file" id="libFile" />
+                </div>
+                <div class="form-group">
+                  <label>Yoki tashqi havola (URL)</label>
+                  <input id="libUrl" placeholder="https://..." />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Kutubxonaga joylash</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2>Kutubxona fayllari (${state.library.length})</h2>
+              ${state.library
+                .map(
+                  (item) => `
+                <div class="list-item">
+                  <div>
+                    <strong>${item.title}</strong>
+                    <div style="font-size:0.82rem;color:var(--text-muted);">${item.subject} • ${item.file_size}</div>
+                  </div>
+                  <button class="btn btn-danger" onclick="deleteRow('litsey_library', '${item.id}')">O'chirish</button>
+                </div>
+              `
+                )
+                .join("") || "<p style='color:var(--text-muted);'>Fayllar yo'q.</p>"}
+            </div>
+          </div>
+        `;
+      }
+
+      if (state.tab === "calendar") {
+        return `
+          <div class="panel-grid">
+            <div class="card">
+              <h2>Taqvimga sana qo'shish</h2>
+              <form onsubmit="saveCalendarItem(event)">
+                <div class="form-group">
+                  <label>Sana</label>
+                  <input type="date" id="calDate" required />
+                </div>
+                <div class="form-group">
+                  <label>Tadbir nomi</label>
+                  <input id="calTitle" required placeholder="Fizika fanidan olimpiada" />
+                </div>
+                <div class="form-group">
+                  <label>Toifa</label>
+                  <select id="calCat">
+                    <option value="Tadbir">Tadbir</option>
+                    <option value="Musobaqa">Musobaqa</option>
+                    <option value="Imtihon">Imtihon</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Vaqti</label>
+                  <input id="calTime" placeholder="14:00" />
+                </div>
+                <div class="form-group">
+                  <label>Joyi</label>
+                  <input id="calLoc" placeholder="Majlislar zali" />
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">Qo'shish</button>
+              </form>
+            </div>
+
+            <div class="card">
+              <h2>Taqvimdagi sanalar (${state.calendar.length})</h2>
+              ${state.calendar
+                .map(
+                  (c) => `
+                <div class="list-item">
+                  <div>
+                    <strong>${c.event_date} — ${c.title}</strong>
+                    <div style="font-size:0.82rem;color:var(--text-muted);">${c.category} • ${c.time_str || ""}</div>
+                  </div>
+                  <button class="btn btn-danger" onclick="deleteRow('litsey_calendar', '${c.id}')">O'chirish</button>
+                </div>
+              `
+                )
+                .join("") || "<p style='color:var(--text-muted);'>Sanalar yo'q.</p>"}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function setTab(t) {
+      state.tab = t;
+      render();
+    }
+
+    function renderDashboard() {
+      const isEmpty = !state.groups.length && !state.teachers.length;
+      return `
+        <header class="topbar">
+          <div class="brand">
+            <span class="brand-badge">ADMIN</span>
+            <span>Akademik Litsey Boshqaruvi</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.75rem;">
+            <span style="font-size:0.84rem;color:var(--text-muted);">${state.user.email}</span>
+            <button class="btn btn-outline" onclick="handleLogout()">Chiqish</button>
+          </div>
+        </header>
+
+        <div class="container">
+          ${
+            isEmpty
+              ? `<div class="card" style="margin-bottom:1.25rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;">
+                  <div>
+                    <strong>Baza hozircha bo'sh</strong>
+                    <p style="font-size:0.88rem;color:var(--text-muted);">16 ta guruh (101–208) va boshlang'ich ustozlar ro'yxatini bir tugma bilan bazaga yuklashingiz mumkin.</p>
+                  </div>
+                  <button class="btn btn-primary" onclick="seedInitialData()">Boshlang'ich ma'lumotlarni yuklash</button>
+                </div>`
+              : ""
+          }
+
+          <div class="tabs">
+            <button class="tab-btn ${state.tab === "events" ? "active" : ""}" onclick="setTab('events')">Tadbir va musobaqalar</button>
+            <button class="tab-btn ${state.tab === "groups" ? "active" : ""}" onclick="setTab('groups')">Guruhlar (101–208)</button>
+            <button class="tab-btn ${state.tab === "teachers" ? "active" : ""}" onclick="setTab('teachers')">O'qituvchilar</button>
+            <button class="tab-btn ${state.tab === "library" ? "active" : ""}" onclick="setTab('library')">Kutubxona</button>
+            <button class="tab-btn ${state.tab === "calendar" ? "active" : ""}" onclick="setTab('calendar')">Taqvim</button>
+          </div>
+
+          ${renderTabContent()}
+        </div>
+      `;
+    }
+
+    function render() {
+      document.getElementById("app").innerHTML = state.user ? renderDashboard() : renderLogin();
+    }
+
+    checkSession();
+  </script>
+</body>
+</html>

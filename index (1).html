@@ -1,0 +1,2234 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toshkent Ixtisoslashtirilgan Akademik Litsey</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #FAF9F6;
+      --bg-soft: #F2F0EA;
+      --card: #FFFFFF;
+      --text: #2C3531;
+      --text-muted: #5F6F68;
+      --primary: #4A7C59;
+      --primary-hover: #3B6548;
+      --primary-soft: rgba(74, 124, 89, 0.11);
+      --accent: #D99B66;
+      --border: #E5E2D9;
+      --shadow: 0 8px 24px rgba(44, 53, 49, 0.06);
+      --shadow-lg: 0 14px 34px rgba(44, 53, 49, 0.10);
+      --gold-bg: #FDF8E7;
+      --gold-border: #EBD89B;
+      --gold-text: #7A5C12;
+      --radius: 16px;
+      --transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg: #131816;
+      --bg-soft: #1A211E;
+      --card: #1E2623;
+      --text: #E9EFEA;
+      --text-muted: #9EB0A6;
+      --primary: #6BA37C;
+      --primary-hover: #7EB68F;
+      --primary-soft: rgba(107, 163, 124, 0.15);
+      --accent: #E2A874;
+      --border: #2C3732;
+      --shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.38);
+      --gold-bg: rgba(235, 216, 155, 0.09);
+      --gold-border: rgba(235, 216, 155, 0.28);
+      --gold-text: #F0D68A;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(250, 249, 246, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    [data-theme="dark"] .navbar {
+      background: rgba(19, 24, 22, 0.88);
+    }
+
+    .nav-container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--text);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 1.05rem;
+      box-shadow: 0 4px 12px rgba(74, 124, 89, 0.25);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      margin-right: 0.5rem;
+    }
+
+    .nav-link {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.52rem 0.9rem;
+      border-radius: 11px;
+      cursor: pointer;
+      transition: all var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-link:hover {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-link.active {
+      background: var(--card);
+      border-color: var(--border);
+      color: var(--primary);
+      font-weight: 600;
+      box-shadow: var(--shadow);
+    }
+
+    .icon-btn {
+      height: 38px;
+      padding: 0 0.75rem;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      transition: all var(--transition);
+    }
+
+    .icon-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .theme-btn {
+      width: 38px;
+      padding: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 40px;
+      height: 38px;
+      padding: 0;
+    }
+
+    /* Mobile Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 20, 18, 0.45);
+      backdrop-filter: blur(4px);
+      z-index: 199;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(300px, 82vw);
+      background: var(--card);
+      border-left: 1px solid var(--border);
+      z-index: 200;
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      transform: translateX(100%);
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -12px 0 36px rgba(0, 0, 0, 0.16);
+    }
+
+    .mobile-drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 0.9rem;
+      margin-bottom: 0.4rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-link {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 500;
+      padding: 0.8rem 1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .drawer-link.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* Main Layout & View Animation */
+    main {
+      flex: 1;
+      max-width: 1180px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3.5rem;
+    }
+
+    .view-section {
+      animation: pageReveal 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @keyframes pageReveal {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hero Banner */
+    .hero-banner {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      min-height: 360px;
+      display: flex;
+      align-items: flex-end;
+      padding: 2.5rem;
+      margin-bottom: 2rem;
+      background-image: linear-gradient(180deg, rgba(18, 28, 23, 0.25) 0%, rgba(16, 26, 21, 0.86) 100%),
+        url('https://images.unsplash.com/photo-1562774053-701939374585?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .hero-content {
+      max-width: 660px;
+      color: #FFFFFF;
+      z-index: 2;
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 3.6vw, 2.45rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 0.75rem;
+      letter-spacing: -0.02em;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    .hero-desc {
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 1.5rem;
+      line-height: 1.55;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.8rem 1.35rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all var(--transition);
+      box-shadow: 0 6px 18px rgba(74, 124, 89, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 0.8rem 1.35rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all var(--transition);
+    }
+
+    .btn-glass:hover {
+      background: rgba(255, 255, 255, 0.26);
+    }
+
+    .btn-secondary {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.68rem 1.15rem;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      transition: all var(--transition);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Quick Portal Cards */
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-bottom: 2.2rem;
+    }
+
+    .quick-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.35rem;
+      cursor: pointer;
+      transition: all var(--transition);
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .quick-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .quick-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 1.25rem;
+    }
+
+    .quick-card h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .quick-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* Calendar (Taqvim) */
+    .calendar-wrapper {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+    }
+
+    .calendar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .calendar-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .calendar-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .calendar-month-label {
+      min-width: 150px;
+      text-align: center;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .calendar-layout {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.35rem;
+    }
+
+    .cal-weekday {
+      text-align: center;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      padding: 0.4rem 0;
+    }
+
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 12px;
+      border: 1px solid transparent;
+      background: var(--bg-soft);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      transition: all var(--transition);
+    }
+
+    .cal-day.empty {
+      background: transparent;
+      cursor: default;
+    }
+
+    .cal-day:not(.empty):hover {
+      border-color: var(--primary);
+    }
+
+    .cal-day.selected {
+      background: var(--primary);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .cal-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .cal-day.selected .cal-dot {
+      background: #FFFFFF;
+    }
+
+    .cal-agenda {
+      background: var(--bg-soft);
+      border-radius: 16px;
+      padding: 1.15rem;
+      min-height: 220px;
+    }
+
+    .cal-agenda-date {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.8rem;
+    }
+
+    .cal-event-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .cal-event-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 0.22rem 0.65rem;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .badge-past {
+      background: rgba(217, 155, 102, 0.18);
+      color: #B46A2C;
+    }
+
+    [data-theme="dark"] .badge-past {
+      color: #E8B180;
+    }
+
+    /* Section Header & Filter Pills */
+    .page-header {
+      margin-bottom: 1.4rem;
+    }
+
+    .page-title {
+      font-size: clamp(1.45rem, 2.8vw, 1.95rem);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      letter-spacing: -0.015em;
+    }
+
+    .page-subtitle {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .filter-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .filter-btn:hover {
+      color: var(--text);
+      border-color: var(--primary);
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(74, 124, 89, 0.25);
+    }
+
+    /* Cards Grid */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      box-shadow: var(--shadow);
+      transition: all var(--transition);
+    }
+
+    .info-card.clickable {
+      cursor: pointer;
+    }
+
+    .info-card.clickable:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .group-num {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.25rem;
+    }
+
+    .meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      margin-top: 0.55rem;
+      padding-top: 0.55rem;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Group Detail Page */
+    .group-hero-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 1.75rem;
+      box-shadow: var(--shadow);
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1.25rem;
+    }
+
+    .tutor-link {
+      color: var(--primary);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: 0.96rem;
+      padding: 0;
+    }
+
+    .tutor-link:hover {
+      color: var(--primary-hover);
+    }
+
+    /* Expandable Internal Boxes */
+    .accordion-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      align-items: start;
+    }
+
+    .accordion-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .accordion-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 1.2rem 1.35rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .accordion-chevron {
+      transition: transform 0.32s ease;
+      font-size: 0.9rem;
+      color: var(--primary);
+    }
+
+    .accordion-box.open .accordion-chevron {
+      transform: rotate(180deg);
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .accordion-box.open .accordion-content {
+      max-height: 900px;
+    }
+
+    .accordion-inner {
+      padding: 0 1.35rem 1.35rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .cert-item {
+      padding: 0.85rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .cert-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .date-pill {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+      background: var(--bg-soft);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    /* TOP-3 Students Card */
+    .top3-card {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      border-radius: 18px;
+      padding: 1.4rem;
+    }
+
+    .top3-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold-text);
+      margin-bottom: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .top3-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.85rem;
+    }
+
+    .top3-item {
+      background: var(--card);
+      border: 1px solid var(--gold-border);
+      border-radius: 14px;
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .rank-circle {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--gold-border);
+      color: #4A3706;
+      font-weight: 700;
+      font-size: 0.84rem;
+      display: grid;
+      place-items: center;
+    }
+
+    /* Events & Competitions */
+    .event-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: all var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .event-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .event-cover {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      background: var(--bg-soft);
+    }
+
+    .event-body {
+      padding: 1.2rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .detail-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .detail-item-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .detail-item-val {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-top: 0.2rem;
+    }
+
+    /* Competition Standings (No Horizontal Swipe Needed) */
+    .standings-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.85rem;
+    }
+
+    .standing-row {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    /* Library */
+    .search-input {
+      width: 100%;
+      max-width: 440px;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      outline: none;
+      margin-bottom: 1rem;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-soft);
+      padding: 1.75rem 1.25rem;
+      margin-top: auto;
+    }
+
+    .footer-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 1.25rem;
+      right: 1.25rem;
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.8rem 1.2rem;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: all 0.28s ease;
+      z-index: 300;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .quick-grid {
+        grid-template-columns: 1fr;
+      }
+      .calendar-layout {
+        grid-template-columns: 1fr;
+      }
+      .accordion-grid {
+        grid-template-columns: 1fr;
+      }
+      .top3-list {
+        grid-template-columns: 1fr;
+      }
+      .hero-banner {
+        min-height: 310px;
+        padding: 1.65rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <div class="brand" onclick="navigateTo('home')">
+        <div class="brand-icon">AL</div>
+        <div class="brand-text">
+          <span class="brand-title">Akademik Litsey</span>
+          <span class="brand-sub" data-i18n="brandSub">Talabalar portali</span>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <nav class="nav-links" id="desktopNav">
+          <button class="nav-link active" data-view="home" onclick="navigateTo('home')" data-i18n="navHome">Bosh sahifa</button>
+          <button class="nav-link" data-view="about" onclick="navigateTo('about')" data-i18n="navAbout">Biz haqimizda</button>
+          <button class="nav-link" data-view="events" onclick="navigateTo('events')" data-i18n="navEvents">Tadbir va musobaqalar</button>
+          <button class="nav-link" data-view="library" onclick="navigateTo('library')" data-i18n="navLibrary">Kutubxona</button>
+        </nav>
+
+        <button class="icon-btn" id="langBtn" onclick="cycleLanguage()" title="Tilni o'zgartirish">O'Z</button>
+        <button class="icon-btn theme-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Mavzuni o'zgartirish">🌙</button>
+        <button class="icon-btn mobile-menu-btn" onclick="openDrawer()" aria-label="Menyu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Right Slide-In Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="closeDrawer()"></div>
+  <aside class="mobile-drawer" id="mobileDrawer">
+    <div class="drawer-header">
+      <span style="font-weight:700;" data-i18n="menuTitle">Bo'limlar</span>
+      <button class="icon-btn theme-btn" onclick="closeDrawer()" aria-label="Yopish">✕</button>
+    </div>
+    <button class="drawer-link active" data-view="home" onclick="mobileNav('home')" data-i18n="navHome">Bosh sahifa</button>
+    <button class="drawer-link" data-view="about" onclick="mobileNav('about')" data-i18n="navAbout">Biz haqimizda</button>
+    <button class="drawer-link" data-view="events" onclick="mobileNav('events')" data-i18n="navEvents">Tadbir va musobaqalar</button>
+    <button class="drawer-link" data-view="library" onclick="mobileNav('library')" data-i18n="navLibrary">Kutubxona</button>
+  </aside>
+
+  <!-- Dynamic Page Container -->
+  <main id="appMain"></main>
+
+  <!-- Clean Student Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div>© 2026 Toshkent Ixtisoslashtirilgan Akademik Litsey</div>
+      <div>Manzil: Toshkent sh., Universitet ko'chasi, 12-uy • Tel: +998 (71) 246-18-90</div>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // SUPABASE SOZLAMALARI (Admin panel bilan bir xil kalitlarni kiriting)
+    // =========================================================================
+    const SUPABASE_URL = "https://nlyfshdtdtexwtsqrozq.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_aYcstU_of3wLxGVOKsaqNg_cmz8oS7K";
+
+    let supabaseClient = null;
+    if (
+      typeof window.supabase !== "undefined" &&
+      SUPABASE_URL.startsWith("http") &&
+      SUPABASE_ANON_KEY.length > 20
+    ) {
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
+    // =========================================================================
+    // MULTILINGUAL DICTIONARY (UZ / RU / EN)
+    // =========================================================================
+    const I18N = {
+      uz: {
+        brandSub: "Talabalar portali",
+        menuTitle: "Bo'limlar",
+        navHome: "Bosh sahifa",
+        navAbout: "Biz haqimizda",
+        navEvents: "Tadbir va musobaqalar",
+        navLibrary: "Kutubxona",
+        heroTitle: "Toshkent Ixtisoslashtirilgan Akademik Litsey",
+        heroDesc: "O'quvchilar uchun guruhlar, ustozlar, tadbirlar, musobaqa natijalari va o'quv kutubxonasi yagona qulay platformada.",
+        btnExplore: "Litseyimiz bilan tanishish",
+        btnNews: "Yangilik va tadbirlar",
+        quickGroupsTitle: "Guruhlar va Ustozlar",
+        quickGroupsDesc: "101–208 guruhlar reytingi, sertifikatlar va o'qituvchilar ma'lumotlari",
+        quickEventsTitle: "Tadbir va musobaqalar",
+        quickEventsDesc: "Yaqinlashayotgan tadbirlar, olimpiada natijalari va savol-javoblar",
+        quickLibTitle: "Elektron kutubxona",
+        quickLibDesc: "Fanlar bo'yicha darsliklar, qo'llanmalar va test to'plamlari",
+        calTitle: "O'quv taqvimi",
+        calEmpty: "Ushbu kunda rejalashtirilgan tadbirlar yo'q.",
+        filterGeneral: "Umumiy ma'lumot",
+        filterGroups: "Guruhlar (101–208)",
+        filterTeachers: "O'qituvchilar",
+        filterStudents: "Faol o'quvchilar",
+        backBtn: "← Orqaga qaytish",
+        studentsLabel: "O'quvchilar soni",
+        tutorLabel: "Guruh tyutori",
+        certsTitle: "Sertifikatlar",
+        compsTitle: "Qatnashilgan musobaqalar",
+        top3Title: "Guruhning TOP-3 o'quvchilari",
+        pastBadge: "O'tkazilgan",
+        upcomingBadge: "Kutilayotgan",
+        dateLabel: "Sana va vaqt",
+        locLabel: "Manzil",
+        forWhoLabel: "Kimlar uchun",
+        langLabel: "Tadbir tili",
+        orgLabel: "Mas'ul / Tashkilotchi",
+        judgesTitle: "Hakamlar hay'ati",
+        standingsTitle: "Jamoalar natijalari",
+        dlQuestions: "Savollarni yuklab olish",
+        dlAnswers: "Javoblarni yuklab olish",
+        searchPlaceholder: "Kitob yoki fan nomini qidiring...",
+        downloadBtn: "Yuklab olish"
+      },
+      ru: {
+        brandSub: "Портал учащихся",
+        menuTitle: "Разделы",
+        navHome: "Главная",
+        navAbout: "О нас",
+        navEvents: "События и конкурсы",
+        navLibrary: "Библиотека",
+        heroTitle: "Ташкентский Специализированный Академический Лицей",
+        heroDesc: "Группы, преподаватели, мероприятия, результаты олимпиад и учебная библиотека в одном удобном пространстве.",
+        btnExplore: "Познакомиться с лицеем",
+        btnNews: "Новости и события",
+        quickGroupsTitle: "Группы и преподаватели",
+        quickGroupsDesc: "Рейтинг групп 101–208, сертификаты и профили педагогов",
+        quickEventsTitle: "События и конкурсы",
+        quickEventsDesc: "Предстоящие мероприятия, итоги олимпиад и сборники заданий",
+        quickLibTitle: "Электронная библиотека",
+        quickLibDesc: "Учебники, методические пособия и тесты по предметам",
+        calTitle: "Учебный календарь",
+        calEmpty: "На эту дату мероприятий не запланировано.",
+        filterGeneral: "Общая информация",
+        filterGroups: "Группы (101–208)",
+        filterTeachers: "Преподаватели",
+        filterStudents: "Активные учащиеся",
+        backBtn: "← Назад",
+        studentsLabel: "Количество учащихся",
+        tutorLabel: "Куратор группы",
+        certsTitle: "Сертификаты",
+        compsTitle: "Участие в конкурсах",
+        top3Title: "ТОП-3 учащихся группы",
+        pastBadge: "Проведено",
+        upcomingBadge: "Предстоящее",
+        dateLabel: "Дата и время",
+        locLabel: "Место проведения",
+        forWhoLabel: "Для кого",
+        langLabel: "Язык мероприятия",
+        orgLabel: "Ответственный",
+        judgesTitle: "Состав жюри",
+        standingsTitle: "Результаты команд",
+        dlQuestions: "Скачать вопросы",
+        dlAnswers: "Скачать ответы",
+        searchPlaceholder: "Поиск книги или предмета...",
+        downloadBtn: "Скачать"
+      },
+      en: {
+        brandSub: "Student Portal",
+        menuTitle: "Navigation",
+        navHome: "Home",
+        navAbout: "About Us",
+        navEvents: "Events & Competitions",
+        navLibrary: "Library",
+        heroTitle: "Tashkent Specialized Academic Lyceum",
+        heroDesc: "Groups, faculty profiles, campus events, competition standings, and study resources in one calm space.",
+        btnExplore: "Explore Our Lyceum",
+        btnNews: "News & Events",
+        quickGroupsTitle: "Groups & Faculty",
+        quickGroupsDesc: "Groups 101–208 standings, certificates, and teacher profiles",
+        quickEventsTitle: "Events & Competitions",
+        quickEventsDesc: "Upcoming events, competition results, and downloadable Q&A",
+        quickLibTitle: "Digital Library",
+        quickLibDesc: "Textbooks, study guides, and practice tests across subjects",
+        calTitle: "Academic Calendar",
+        calEmpty: "No events scheduled for this date.",
+        filterGeneral: "General Info",
+        filterGroups: "Groups (101–208)",
+        filterTeachers: "Teachers",
+        filterStudents: "Top Students",
+        backBtn: "← Go Back",
+        studentsLabel: "Students",
+        tutorLabel: "Group Tutor",
+        certsTitle: "Certificates",
+        compsTitle: "Participated Competitions",
+        top3Title: "Group TOP-3 Students",
+        pastBadge: "Completed",
+        upcomingBadge: "Upcoming",
+        dateLabel: "Date & Time",
+        locLabel: "Location",
+        forWhoLabel: "Participants",
+        langLabel: "Language",
+        orgLabel: "Organizer",
+        judgesTitle: "Panel of Judges",
+        standingsTitle: "Team Standings",
+        dlQuestions: "Download Questions",
+        dlAnswers: "Download Answers",
+        searchPlaceholder: "Search books or subjects...",
+        downloadBtn: "Download"
+      }
+    };
+
+    // =========================================================================
+    // DEFAULT DATA (Used automatically until Supabase tables are connected)
+    // =========================================================================
+    const DEFAULT_TEACHERS = [
+      {
+        id: "t1",
+        name: "Karimov Rustam Anvarovich",
+        subject: "Matematika",
+        degree: "Fizika-matematika fanlari nomzodi, dotsent",
+        age: 42,
+        nationality: "O'zbek",
+        languages: "O'zbek, Rus, Ingliz",
+        photo_url: "https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=600&q=80",
+        certificates: ["Xalqaro matematika olimpiadasi treneri sertifikati", "Oliy toifali pedagog (2024)"],
+        successes: ["18 nafar shogirdi Respublika olimpiadasi g'olibi", "«Yilning eng yaxshi fan o'qituvchisi» mukofoti"]
+      },
+      {
+        id: "t2",
+        name: "Rahimova Dilnoza Shavkatovna",
+        subject: "Ingliz tili",
+        degree: "Filologiya fanlari bo'yicha falsafa doktori (PhD)",
+        age: 35,
+        nationality: "O'zbek",
+        languages: "O'zbek, Ingliz (C2), Nemis",
+        photo_url: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=600&q=80",
+        certificates: ["IELTS 8.5 (C2)", "Cambridge CELTA sertifikati"],
+        successes: ["O'quvchilarining 92% qismi IELTS 7.0+ natija qayd etgan", "Xalqaro ta'lim forumi ma'ruzachisi"]
+      },
+      {
+        id: "t3",
+        name: "Tursunov Bekzod Olimovich",
+        subject: "Fizika va Astronomiya",
+        degree: "Katta o'qituvchi, magistr",
+        age: 38,
+        nationality: "O'zbek",
+        languages: "O'zbek, Rus, Ingliz",
+        photo_url: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=600&q=80",
+        certificates: ["CERN o'qituvchilar stajirovkasi sertifikati", "Oliy toifali fizika o'qituvchisi"],
+        successes: ["Litsey fizika laboratoriyasi asoschisi", "3 ta o'quv qo'llanma muallifi"]
+      },
+      {
+        id: "t4",
+        name: "Sodiqova Madina Bahodirovna",
+        subject: "Kimyo va Biologiya",
+        degree: "Biologiya fanlari nomzodi",
+        age: 40,
+        nationality: "O'zbek",
+        languages: "O'zbek, Rus",
+        photo_url: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=600&q=80",
+        certificates: ["Oliy toifali kimyo o'qituvchisi", "Xalqaro Mendeleyev olimpiadasi tayyorlov kursi"],
+        successes: ["Tibbiyot oliygohlariga 100% kirish ko'rsatkichi", "Respublika fan olimpiadasi hakamlar hay'ati a'zosi"]
+      }
+    ];
+
+    function buildDefaultGroups() {
+      const fields = [
+        "Aniq fanlar (Matematika - Fizika)",
+        "Aniq fanlar (Matematika - Ingliz tili)",
+        "Tabiiy fanlar (Kimyo - Biologiya)",
+        "Ijtimoiy-gumanitar fanlar"
+      ];
+      const tutors = [
+        { id: "t1", name: "Karimov Rustam" },
+        { id: "t2", name: "Rahimova Dilnoza" },
+        { id: "t3", name: "Tursunov Bekzod" },
+        { id: "t4", name: "Sodiqova Madina" }
+      ];
+      const nums = [
+        "101","102","103","104","105","106","107","108",
+        "201","202","203","204","205","206","207","208"
+      ];
+      return nums.map((num, idx) => {
+        const tutor = tutors[idx % tutors.length];
+        const field = fields[idx % fields.length];
+        return {
+          id: num,
+          course: num.startsWith("1") ? 1 : 2,
+          field,
+          students_count: 24 + (idx % 4),
+          tutor_id: tutor.id,
+          tutor_name: tutor.name,
+          certificates: [
+            { title: "IELTS Academic", student: "Azizov Sardor", score: "7.5 ball", date: "14.10.2026" },
+            { title: "Milliy sertifikat (Matematika)", student: "Karimova Nilufar", score: "A+ (96%)", date: "02.11.2026" },
+            { title: "SAT Subject", student: "Usmonov Javohir", score: "1490 ball", date: "20.11.2026" }
+          ],
+          competitions: [
+            { name: "Litsey Matematika Kubogi", rank: "1-o'rin", year: "2026" },
+            { name: "Zakovat Intellektual O'yini", rank: "2-o'rin", year: "2026" },
+            { name: "Ingliz tili debat turniri", rank: "1-o'rin", year: "2026" }
+          ],
+          top3: [
+            { rank: 1, name: "Karimova Nilufar", achievement: "Respublika olimpiadasi sovrindori • IELTS 7.5" },
+            { rank: 2, name: "Azizov Sardor", achievement: "Matematika milliy sertifikati A+ • GPA 5.0" },
+            { rank: 3, name: "Usmonov Javohir", achievement: "SAT 1490 • Fizika fan tanlovi g'olibi" }
+          ]
+        };
+      });
+    }
+
+    const DEFAULT_EVENTS = [
+      {
+        id: "ev1",
+        type: "event",
+        status: "upcoming",
+        title: "Xalqaro universitetlar ko'rgazmasi va ochiq muloqot",
+        date_str: "18-dekabr, 2026 • 14:00",
+        location: "Litsey katta majlislar zali",
+        audience: "1- va 2-kurs barcha o'quvchilari",
+        language: "O'zbek va Ingliz tillarida",
+        organizer: "Xalqaro aloqalar bo'limi va 202-guruh",
+        image_url: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=1200&q=80",
+        summary: "Xorijiy top-100 universitetlar vakillari bilan grant dasturlari va hujjat topshirish bo'yicha uchrashuv.",
+        details: "Tadbir davomida o'quvchilar grant yutish strategiyalari, motivatsion xat yozish sirlari va talabalar hayoti haqida bevosita savol-javob qilish imkoniyatiga ega bo'ladilar.",
+        judges: [],
+        stats: [],
+        questions_url: "",
+        answers_url: ""
+      },
+      {
+        id: "ev2",
+        type: "competition",
+        status: "past",
+        title: "Qishki Matematika va Mantiq Olimpiadasi",
+        date_str: "28-noyabr, 2026 • 10:00",
+        location: "1-bino, 301–308 o'quv xonalari",
+        audience: "",
+        language: "O'zbek tili",
+        organizer: "Aniq fanlar kafedrasi",
+        image_url: "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=1200&q=80",
+        summary: "Litsey guruhlari o'rtasida o'tkazilgan yillik jamoaviy va yakka tartibdagi matematika musobaqasi.",
+        details: "Musobaqa ikki bosqichda tashkil etildi. Birinchi bosqichda mantiqiy masalalar, ikkinchi bosqichda esa olimpiada darajasidagi geometriya va algebra topshiriqlari yechildi.",
+        judges: [
+          "Karimov Rustam Anvarovich (Hakamlar raisi)",
+          "Tursunov Bekzod Olimovich",
+          "Nazarov Sherzod Komilovich"
+        ],
+        stats: [
+          { group: "201-guruh", score: "94 ball", place: "1-o'rin" },
+          { group: "101-guruh", score: "89 ball", place: "2-o'rin" },
+          { group: "205-guruh", score: "84 ball", place: "3-o'rin" },
+          { group: "102-guruh", score: "79 ball", place: "4-o'rin" }
+        ],
+        questions_url: "#savollar-matematika-2026.pdf",
+        answers_url: "#javoblar-matematika-2026.pdf"
+      },
+      {
+        id: "ev3",
+        type: "competition",
+        status: "past",
+        title: "Zakovat Intellektual Turniri — Kuzgi Mavsum",
+        date_str: "14-noyabr, 2026 • 15:00",
+        location: "Litsey faollar zali",
+        audience: "",
+        language: "O'zbek tili",
+        organizer: "Yoshlar ittifoqi va 204-guruh",
+        image_url: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1200&q=80",
+        summary: "16 ta guruh jamoalari o'rtasida 24 ta mantiqiy savoldan iborat intellektual bellashuv.",
+        details: "Qizg'in bahslarga boy o'tgan final bosqichida jamoalar tezkor fikrlash va jamoaviy hamjihatlikni namoyish etishdi.",
+        judges: [
+          "Rahimova Dilnoza Shavkatovna",
+          "Sodiqova Madina Bahodirovna"
+        ],
+        stats: [
+          { group: "204-guruh", score: "21 / 24", place: "1-o'rin" },
+          { group: "106-guruh", score: "19 / 24", place: "2-o'rin" },
+          { group: "202-guruh", score: "18 / 24", place: "3-o'rin" }
+        ],
+        questions_url: "#zakovat-savollar-2026.pdf",
+        answers_url: "#zakovat-javoblar-2026.pdf"
+      },
+      {
+        id: "ev4",
+        type: "event",
+        status: "past",
+        title: "Kitobxonlik va She'riyat Kechasi",
+        date_str: "04-noyabr, 2026 • 15:30",
+        location: "Litsey kutubxonasi o'quv zali",
+        audience: "Barcha kurs o'quvchilari va ustozlar",
+        language: "O'zbek tili",
+        organizer: "Ona tili va adabiyot kafedrasi (104-guruh)",
+        image_url: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=1200&q=80",
+        summary: "Mumtoz va zamonaviy adabiyot mutolaasiga bag'ishlangan ijodiy uchrashuv.",
+        details: "Kechada o'quvchilar o'z ijod namunalari bilan chiqish qildilar hamda eng faol kitobxonlar esdalik sovg'alari bilan taqdirlandilar.",
+        judges: [],
+        stats: [],
+        questions_url: "",
+        answers_url: ""
+      }
+    ];
+
+    const DEFAULT_LIBRARY = [
+      { id: "lib1", title: "Oliy matematika asoslari va olimpiada masalalari", subject: "Matematika", course: "1–2 kurs", file_type: "PDF", file_size: "4.2 MB", file_url: "#" },
+      { id: "lib2", title: "IELTS Academic Reading & Writing Qo'llanma", subject: "Ingliz tili", course: "2-kurs", file_type: "PDF", file_size: "3.1 MB", file_url: "#" },
+      { id: "lib3", title: "Mexanika va Molekulyar fizika laboratoriya ishlari", subject: "Fizika", course: "1-kurs", file_type: "PDF", file_size: "5.8 MB", file_url: "#" },
+      { id: "lib4", title: "Organik kimyo reaksiyalar jadvali", subject: "Kimyo", course: "2-kurs", file_type: "PDF", file_size: "1.9 MB", file_url: "#" },
+      { id: "lib5", title: "O'zbekiston tarixi: Testlar to'plami (2026)", subject: "Tarix", course: "1–2 kurs", file_type: "PDF", file_size: "2.7 MB", file_url: "#" },
+      { id: "lib6", title: "Genetika va molekulyar biologiya konspekti", subject: "Biologiya", course: "2-kurs", file_type: "PDF", file_size: "3.6 MB", file_url: "#" }
+    ];
+
+    const DEFAULT_CALENDAR = [
+      { id: "c1", event_date: "2026-12-12", title: "Matematika fanidan nazorat ishi", category: "Imtihon", time_str: "09:00", location: "O'quv xonalari" },
+      { id: "c2", event_date: "2026-12-18", title: "Xalqaro universitetlar ko'rgazmasi", category: "Tadbir", time_str: "14:00", location: "Katta majlislar zali" },
+      { id: "c3", event_date: "2026-12-22", title: "Ingliz tili Speaking klubi", category: "Tadbir", time_str: "15:00", location: "204-xona" },
+      { id: "c4", event_date: "2026-12-25", title: "Qishki Zakovat final o'yini", category: "Musobaqa", time_str: "14:30", location: "Faollar zali" }
+    ];
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const state = {
+      lang: localStorage.getItem("litsey_lang") || "uz",
+      theme: localStorage.getItem("litsey_theme") || "light",
+      view: "home",
+      aboutFilter: "general",
+      eventFilter: "all",
+      libSearch: "",
+      libSubject: "ALL",
+      selectedGroupId: null,
+      selectedTeacherId: null,
+      selectedEventId: null,
+      calYear: 2026,
+      calMonth: 11, // December (0-indexed)
+      calSelectedDate: "2026-12-18",
+      groups: buildDefaultGroups(),
+      teachers: DEFAULT_TEACHERS,
+      events: DEFAULT_EVENTS,
+      library: DEFAULT_LIBRARY,
+      calendar: DEFAULT_CALENDAR
+    };
+
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.uz[key] || key;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
+    }
+
+    // =========================================================================
+    // THEME & LANGUAGE
+    // =========================================================================
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      localStorage.setItem("litsey_theme", state.theme);
+      applyTheme();
+    }
+
+    function applyLanguageLabels() {
+      document.getElementById("langBtn").textContent = state.lang.toUpperCase();
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[state.lang][key]) {
+          el.textContent = I18N[state.lang][key];
+        }
+      });
+    }
+
+    function cycleLanguage() {
+      const order = ["uz", "ru", "en"];
+      state.lang = order[(order.indexOf(state.lang) + 1) % order.length];
+      localStorage.setItem("litsey_lang", state.lang);
+      applyLanguageLabels();
+      render();
+    }
+
+    // =========================================================================
+    // NAVIGATION & MOBILE DRAWER
+    // =========================================================================
+    function openDrawer() {
+      document.getElementById("drawerBackdrop").classList.add("open");
+      document.getElementById("mobileDrawer").classList.add("open");
+    }
+
+    function closeDrawer() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+      document.getElementById("mobileDrawer").classList.remove("open");
+    }
+
+    function mobileNav(view) {
+      closeDrawer();
+      navigateTo(view);
+    }
+
+    function navigateTo(view, subId = null) {
+      state.view = view;
+      if (view === "group-detail") state.selectedGroupId = subId;
+      if (view === "teacher-detail") state.selectedTeacherId = subId;
+      if (view === "event-detail") state.selectedEventId = subId;
+
+      const navRoot =
+        view === "group-detail" || view === "teacher-detail"
+          ? "about"
+          : view === "event-detail"
+          ? "events"
+          : view;
+
+      document.querySelectorAll(".nav-link, .drawer-link").forEach((btn) => {
+        btn.classList.toggle("active", btn.getAttribute("data-view") === navRoot);
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      render();
+    }
+
+    // =========================================================================
+    // FETCH LIVE DATA FROM SUPABASE (IF CONFIGURED)
+    // =========================================================================
+    async function loadFromSupabase() {
+      if (!supabaseClient) return;
+      try {
+        const [gRes, tRes, eRes, lRes, cRes] = await Promise.all([
+          supabaseClient.from("litsey_groups").select("*").order("id"),
+          supabaseClient.from("litsey_teachers").select("*").order("name"),
+          supabaseClient.from("litsey_events").select("*").order("id", { ascending: false }),
+          supabaseClient.from("litsey_library").select("*").order("title"),
+          supabaseClient.from("litsey_calendar").select("*").order("event_date")
+        ]);
+        if (gRes.data && gRes.data.length) state.groups = gRes.data;
+        if (tRes.data && tRes.data.length) state.teachers = tRes.data;
+        if (eRes.data && eRes.data.length) state.events = eRes.data;
+        if (lRes.data && lRes.data.length) state.library = lRes.data;
+        if (cRes.data && cRes.data.length) state.calendar = cRes.data;
+        render();
+      } catch (err) {
+        console.warn("Supabase fetch skipped:", err.message);
+      }
+    }
+
+    // =========================================================================
+    // RENDERERS
+    // =========================================================================
+    function renderHome() {
+      const monthNames = {
+        uz: ["Yanvar","Fevral","Mart","Aprel","May","Iyun","Iyul","Avgust","Sentabr","Oktabr","Noyabr","Dekabr"],
+        ru: ["Январь","Февраль","Март","Апрель","Май","Июнь","Июль","Август","Сентябрь","Октябрь","Ноябрь","Декабрь"],
+        en: ["January","February","March","April","May","June","July","August","September","October","November","December"]
+      };
+      const weekdays = {
+        uz: ["Du","Se","Ch","Pa","Ju","Sh","Ya"],
+        ru: ["Пн","Вт","Ср","Чт","Пт","Сб","Вс"],
+        en: ["Mo","Tu","We","Th","Fr","Sa","Su"]
+      };
+
+      const firstDay = new Date(state.calYear, state.calMonth, 1).getDay();
+      const offset = firstDay === 0 ? 6 : firstDay - 1;
+      const daysInMonth = new Date(state.calYear, state.calMonth + 1, 0).getDate();
+
+      let daysHtml = weekdays[state.lang].map((w) => `<div class="cal-weekday">${w}</div>`).join("");
+      for (let i = 0; i < offset; i++) {
+        daysHtml += `<div class="cal-day empty"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const mm = String(state.calMonth + 1).padStart(2, "0");
+        const dd = String(d).padStart(2, "0");
+        const iso = `${state.calYear}-${mm}-${dd}`;
+        const hasEvent = state.calendar.some((c) => c.event_date === iso);
+        const isSelected = state.calSelectedDate === iso;
+        daysHtml += `
+          <button class="cal-day ${isSelected ? "selected" : ""}" onclick="selectCalDate('${iso}')">
+            <span>${d}</span>
+            ${hasEvent ? `<span class="cal-dot"></span>` : ""}
+          </button>
+        `;
+      }
+
+      const dayEvents = state.calendar.filter((c) => c.event_date === state.calSelectedDate);
+      const agendaHtml = dayEvents.length
+        ? dayEvents
+            .map(
+              (ev) => `
+            <div class="cal-event-item">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
+                <span class="badge">${ev.category}</span>
+                <span style="font-size:0.8rem;color:var(--text-muted);">${ev.time_str || ""}</span>
+              </div>
+              <div style="font-weight:700;font-size:0.94rem;">${ev.title}</div>
+              ${ev.location ? `<div style="font-size:0.82rem;color:var(--text-muted);margin-top:0.2rem;">📍 ${ev.location}</div>` : ""}
+            </div>`
+            )
+            .join("")
+        : `<p style="color:var(--text-muted);font-size:0.9rem;">${t("calEmpty")}</p>`;
+
+      return `
+        <section class="view-section">
+          <div class="hero-banner">
+            <div class="hero-content">
+              <h1 class="hero-title">${t("heroTitle")}</h1>
+              <p class="hero-desc">${t("heroDesc")}</p>
+              <div class="hero-actions">
+                <button class="btn-primary" onclick="navigateTo('about')">${t("btnExplore")}</button>
+                <button class="btn-glass" onclick="navigateTo('events')">${t("btnNews")}</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quick-grid">
+            <div class="quick-card" onclick="navigateTo('about')">
+              <div class="quick-icon">🎓</div>
+              <div>
+                <h3>${t("quickGroupsTitle")}</h3>
+                <p>${t("quickGroupsDesc")}</p>
+              </div>
+            </div>
+            <div class="quick-card" onclick="navigateTo('events')">
+              <div class="quick-icon">🏆</div>
+              <div>
+                <h3>${t("quickEventsTitle")}</h3>
+                <p>${t("quickEventsDesc")}</p>
+              </div>
+            </div>
+            <div class="quick-card" onclick="navigateTo('library')">
+              <div class="quick-icon">📚</div>
+              <div>
+                <h3>${t("quickLibTitle")}</h3>
+                <p>${t("quickLibDesc")}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="calendar-wrapper">
+            <div class="calendar-header">
+              <div class="calendar-title">📅 ${t("calTitle")}</div>
+              <div class="calendar-nav">
+                <button class="icon-btn" onclick="changeCalMonth(-1)">‹</button>
+                <span class="calendar-month-label">${monthNames[state.lang][state.calMonth]} ${state.calYear}</span>
+                <button class="icon-btn" onclick="changeCalMonth(1)">›</button>
+              </div>
+            </div>
+
+            <div class="calendar-layout">
+              <div class="cal-grid">${daysHtml}</div>
+              <div class="cal-agenda">
+                <div class="cal-agenda-date">${state.calSelectedDate}</div>
+                ${agendaHtml}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function changeCalMonth(delta) {
+      state.calMonth += delta;
+      if (state.calMonth < 0) {
+        state.calMonth = 11;
+        state.calYear--;
+      } else if (state.calMonth > 11) {
+        state.calMonth = 0;
+        state.calYear++;
+      }
+      render();
+    }
+
+    function selectCalDate(iso) {
+      state.calSelectedDate = iso;
+      render();
+    }
+
+    function renderAbout() {
+      let contentHtml = "";
+
+      if (state.aboutFilter === "general") {
+        contentHtml = `
+          <div class="view-section">
+            <div class="cards-grid" style="grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));">
+              <div class="info-card">
+                <span class="badge" style="margin-bottom:0.6rem;">Ta'lim yo'nalishlari</span>
+                <h3 style="margin-bottom:0.5rem;">4 ta chuqurlashtirilgan yo'nalish</h3>
+                <p style="color:var(--text-muted);font-size:0.92rem;">
+                  Aniq fanlar (matematika-fizika, matematika-ingliz tili), Tabiiy fanlar (kimyo-biologiya) hamda Ijtimoiy-gumanitar yo'nalishlar bo'yicha chuqur ta'lim beriladi.
+                </p>
+              </div>
+              <div class="info-card">
+                <span class="badge" style="margin-bottom:0.6rem;">Infratuzilma</span>
+                <h3 style="margin-bottom:0.5rem;">Zamonaviy o'quv muhiti</h3>
+                <p style="color:var(--text-muted);font-size:0.92rem;">
+                  36 ta aqlli o'quv xonasi, fizika va kimyo laboratoriyalari, 18 000 dan ortiq fondga ega axborot-resurs markazi va sport majmuasi o'quvchilar ixtiyorida.
+                </p>
+              </div>
+              <div class="info-card">
+                <span class="badge" style="margin-bottom:0.6rem;">Aloqa va manzil</span>
+                <h3 style="margin-bottom:0.5rem;">Ma'muriyat bilan bog'lanish</h3>
+                <p style="color:var(--text-muted);font-size:0.92rem;">
+                  📍 Toshkent sh., Olmazor tumani, Universitet ko'chasi, 12-uy<br/>
+                  📞 +998 (71) 246-18-90<br/>
+                  🕒 Dushanba – Shanba: 08:30 – 17:00
+                </p>
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (state.aboutFilter === "groups") {
+        contentHtml = `
+          <div class="view-section cards-grid">
+            ${state.groups
+              .map(
+                (g) => `
+              <div class="info-card clickable" onclick="navigateTo('group-detail', '${g.id}')">
+                <div class="group-num">${g.id}-guruh</div>
+                <div style="font-size:0.92rem;font-weight:600;margin-bottom:0.35rem;">${g.field}</div>
+                <div class="meta-row">
+                  <span>👥 ${g.students_count} nafar o'quvchi</span>
+                  <span>Tyutor: <strong>${g.tutor_name}</strong></span>
+                </div>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        `;
+      } else if (state.aboutFilter === "teachers") {
+        contentHtml = `
+          <div class="view-section cards-grid">
+            ${state.teachers
+              .map(
+                (tch) => `
+              <div class="info-card clickable" onclick="navigateTo('teacher-detail', '${tch.id}')">
+                <div style="display:flex;align-items:center;gap:0.85rem;margin-bottom:0.8rem;">
+                  <img src="${tch.photo_url}" alt="${tch.name}" style="width:56px;height:56px;border-radius:14px;object-fit:cover;" />
+                  <div>
+                    <div style="font-weight:700;font-size:1rem;">${tch.name}</div>
+                    <span class="badge">${tch.subject}</span>
+                  </div>
+                </div>
+                <div style="font-size:0.88rem;font-weight:600;margin-bottom:0.45rem;">🎓 ${tch.degree}</div>
+                <div style="font-size:0.84rem;color:var(--text-muted);">
+                  • ${(tch.certificates || [])[0] || ""}<br/>
+                  • ${(tch.successes || [])[0] || ""}
+                </div>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        `;
+      } else if (state.aboutFilter === "students") {
+        const starStudents = [
+          { name: "Karimova Nilufar", group: "201-guruh", info: "Respublika matematika olimpiadasi 1-o'rin • IELTS 8.0" },
+          { name: "Azizov Sardor", group: "202-guruh", info: "SAT 1520 ball • Xalqaro fizika tanlovi sovrindori" },
+          { name: "Rustamova Sevinch", group: "203-guruh", info: "Kimyo va Biologiya milliy sertifikatlari A+ sohibasi" },
+          { name: "Usmonov Javohir", group: "101-guruh", info: "Litsey Zakovat ligasi eng yaxshi bilimdoni • GPA 5.0" }
+        ];
+        contentHtml = `
+          <div class="view-section cards-grid">
+            ${starStudents
+              .map(
+                (s) => `
+              <div class="info-card">
+                <span class="badge" style="margin-bottom:0.5rem;">${s.group}</span>
+                <h3 style="font-size:1.05rem;margin-bottom:0.35rem;">${s.name}</h3>
+                <p style="font-size:0.9rem;color:var(--text-muted);">${s.info}</p>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      return `
+        <section class="view-section">
+          <div class="page-header">
+            <h1 class="page-title">${t("navAbout")}</h1>
+            <p class="page-subtitle">Litsey tuzilmasi, 101–208 guruhlar, ustozlar va faol o'quvchilar</p>
+          </div>
+
+          <div class="filter-bar">
+            <button class="filter-btn ${state.aboutFilter === "general" ? "active" : ""}" onclick="setAboutFilter('general')">${t("filterGeneral")}</button>
+            <button class="filter-btn ${state.aboutFilter === "groups" ? "active" : ""}" onclick="setAboutFilter('groups')">${t("filterGroups")}</button>
+            <button class="filter-btn ${state.aboutFilter === "teachers" ? "active" : ""}" onclick="setAboutFilter('teachers')">${t("filterTeachers")}</button>
+            <button class="filter-btn ${state.aboutFilter === "students" ? "active" : ""}" onclick="setAboutFilter('students')">${t("filterStudents")}</button>
+          </div>
+
+          ${contentHtml}
+        </section>
+      `;
+    }
+
+    function setAboutFilter(f) {
+      state.aboutFilter = f;
+      render();
+    }
+
+    function renderGroupDetail() {
+      const g = state.groups.find((x) => x.id === state.selectedGroupId) || state.groups[0];
+      if (!g) return "";
+
+      return `
+        <section class="view-section">
+          <button class="btn-secondary" style="margin-bottom:1.1rem;" onclick="navigateTo('about')">${t("backBtn")}</button>
+
+          <div class="group-hero-card">
+            <div>
+              <span class="badge" style="margin-bottom:0.5rem;">${g.course}-kurs</span>
+              <h1 class="page-title" style="margin-bottom:0.25rem;">${g.id}-guruh</h1>
+              <p style="font-size:1rem;color:var(--text-muted);">${g.field}</p>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:0.45rem;">
+              <div style="font-size:0.95rem;">👥 ${t("studentsLabel")}: <strong>${g.students_count} nafar</strong></div>
+              <div style="font-size:0.95rem;">
+                👨‍🏫 ${t("tutorLabel")}:
+                <button class="tutor-link" onclick="navigateTo('teacher-detail', '${g.tutor_id}')">${g.tutor_name} →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-grid">
+            <div class="accordion-box" id="accCerts">
+              <button class="accordion-trigger" onclick="toggleAccordion('accCerts')">
+                <span>📜 ${t("certsTitle")} (${(g.certificates || []).length})</span>
+                <span class="accordion-chevron">▼</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  ${(g.certificates || [])
+                    .map(
+                      (c) => `
+                    <div class="cert-item">
+                      <div>
+                        <div style="font-weight:700;font-size:0.94rem;">${c.title}</div>
+                        <div style="font-size:0.86rem;margin-top:0.15rem;">${c.student}</div>
+                        <div style="font-size:0.82rem;font-weight:700;color:var(--primary);margin-top:0.1rem;">${c.score}</div>
+                      </div>
+                      <span class="date-pill">${c.date}</span>
+                    </div>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            </div>
+
+            <div class="accordion-box" id="accComps">
+              <button class="accordion-trigger" onclick="toggleAccordion('accComps')">
+                <span>🏅 ${t("compsTitle")} (${(g.competitions || []).length})</span>
+                <span class="accordion-chevron">▼</span>
+              </button>
+              <div class="accordion-content">
+                <div class="accordion-inner">
+                  ${(g.competitions || [])
+                    .map(
+                      (cmp) => `
+                    <div class="cert-item">
+                      <div style="font-weight:700;font-size:0.94rem;">${cmp.name}</div>
+                      <span class="badge">${cmp.rank}</span>
+                    </div>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="top3-card">
+            <div class="top3-title">⭐ ${t("top3Title")}</div>
+            <div class="top3-list">
+              ${(g.top3 || [])
+                .map(
+                  (st) => `
+                <div class="top3-item">
+                  <div style="display:flex;align-items:center;gap:0.55rem;">
+                    <span class="rank-circle">${st.rank}</span>
+                    <strong style="font-size:0.96rem;">${st.name}</strong>
+                  </div>
+                  <div style="font-size:0.85rem;color:var(--text-muted);">${st.achievement}</div>
+                </div>
+              `
+                )
+                .join("")}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function toggleAccordion(id) {
+      const box = document.getElementById(id);
+      if (box) box.classList.toggle("open");
+    }
+
+    function renderTeacherDetail() {
+      const tch = state.teachers.find((x) => x.id === state.selectedTeacherId) || state.teachers[0];
+      if (!tch) return "";
+
+      return `
+        <section class="view-section">
+          <button class="btn-secondary" style="margin-bottom:1.1rem;" onclick="navigateTo('about')">${t("backBtn")}</button>
+
+          <div class="group-hero-card">
+            <div style="display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap;">
+              <img src="${tch.photo_url}" alt="${tch.name}" style="width:92px;height:92px;border-radius:20px;object-fit:cover;" />
+              <div>
+                <span class="badge" style="margin-bottom:0.4rem;">${tch.subject}</span>
+                <h1 class="page-title" style="margin-bottom:0.2rem;">${tch.name}</h1>
+                <p style="color:var(--text-muted);font-weight:600;">${tch.degree}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="detail-box">
+            <div>
+              <div class="detail-item-label">Yoshi</div>
+              <div class="detail-item-val">${tch.age} yosh</div>
+            </div>
+            <div>
+              <div class="detail-item-label">Millati</div>
+              <div class="detail-item-val">${tch.nationality}</div>
+            </div>
+            <div>
+              <div class="detail-item-label">Biladigan tillari</div>
+              <div class="detail-item-val">${tch.languages}</div>
+            </div>
+          </div>
+
+          <div class="cards-grid" style="grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));">
+            <div class="info-card">
+              <h3 style="margin-bottom:0.75rem;">📜 Sertifikatlar</h3>
+              <ul style="padding-left:1.15rem;color:var(--text-muted);font-size:0.93rem;">
+                ${(tch.certificates || []).map((c) => `<li style="margin-bottom:0.4rem;">${c}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="info-card">
+              <h3 style="margin-bottom:0.75rem;">🏆 Yutuqlari</h3>
+              <ul style="padding-left:1.15rem;color:var(--text-muted);font-size:0.93rem;">
+                ${(tch.successes || []).map((s) => `<li style="margin-bottom:0.4rem;">${s}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderEvents() {
+      const filtered = state.events.filter((ev) => {
+        if (state.eventFilter === "upcoming") return ev.status === "upcoming";
+        if (state.eventFilter === "past") return ev.status === "past";
+        if (state.eventFilter === "competition") return ev.type === "competition";
+        return true;
+      });
+
+      return `
+        <section class="view-section">
+          <div class="page-header">
+            <h1 class="page-title">${t("navEvents")}</h1>
+            <p class="page-subtitle">Litseyda o'tkaziladigan tadbirlar, fan olimpiadalari va musobaqa natijalari</p>
+          </div>
+
+          <div class="filter-bar">
+            <button class="filter-btn ${state.eventFilter === "all" ? "active" : ""}" onclick="setEventFilter('all')">Barchasi</button>
+            <button class="filter-btn ${state.eventFilter === "upcoming" ? "active" : ""}" onclick="setEventFilter('upcoming')">Kutilayotgan</button>
+            <button class="filter-btn ${state.eventFilter === "past" ? "active" : ""}" onclick="setEventFilter('past')">O'tkazilgan</button>
+            <button class="filter-btn ${state.eventFilter === "competition" ? "active" : ""}" onclick="setEventFilter('competition')">Musobaqalar</button>
+          </div>
+
+          <div class="cards-grid">
+            ${filtered
+              .map(
+                (ev) => `
+              <article class="event-card" onclick="navigateTo('event-detail', '${ev.id}')">
+                <img class="event-cover" src="${ev.image_url}" alt="${ev.title}" />
+                <div class="event-body">
+                  <div>
+                    <div style="display:flex;gap:0.45rem;flex-wrap:wrap;margin-bottom:0.55rem;">
+                      <span class="badge ${ev.status === "past" ? "badge-past" : ""}">
+                        ${ev.status === "past" ? t("pastBadge") : t("upcomingBadge")}
+                      </span>
+                      <span class="badge">${ev.type === "competition" ? "Musobaqa" : "Tadbir"}</span>
+                    </div>
+                    <h3 style="font-size:1.05rem;line-height:1.35;margin-bottom:0.4rem;">${ev.title}</h3>
+                    <p style="font-size:0.88rem;color:var(--text-muted);">${ev.summary}</p>
+                  </div>
+                  <div class="meta-row">
+                    <span>📅 ${ev.date_str}</span>
+                    <span style="color:var(--primary);font-weight:700;">Batafsil →</span>
+                  </div>
+                </div>
+              </article>
+            `
+              )
+              .join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function setEventFilter(f) {
+      state.eventFilter = f;
+      render();
+    }
+
+    function renderEventDetail() {
+      const ev = state.events.find((x) => x.id === state.selectedEventId) || state.events[0];
+      if (!ev) return "";
+
+      const isComp = ev.type === "competition";
+
+      return `
+        <section class="view-section">
+          <button class="btn-secondary" style="margin-bottom:1.1rem;" onclick="navigateTo('events')">${t("backBtn")}</button>
+
+          <img src="${ev.image_url}" alt="${ev.title}" style="width:100%;max-height:340px;object-fit:cover;border-radius:20px;margin-bottom:1.25rem;" />
+
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.65rem;">
+            <span class="badge ${ev.status === "past" ? "badge-past" : ""}">
+              ${ev.status === "past" ? t("pastBadge") : t("upcomingBadge")}
+            </span>
+            <span class="badge">${isComp ? "Musobaqa" : "Tadbir"}</span>
+          </div>
+
+          <h1 class="page-title">${ev.title}</h1>
+
+          <div class="detail-box">
+            <div>
+              <div class="detail-item-label">${t("dateLabel")}</div>
+              <div class="detail-item-val">${ev.date_str}</div>
+            </div>
+            <div>
+              <div class="detail-item-label">${t("locLabel")}</div>
+              <div class="detail-item-val">${ev.location}</div>
+            </div>
+            ${
+              !isComp && ev.audience
+                ? `
+              <div>
+                <div class="detail-item-label">${t("forWhoLabel")}</div>
+                <div class="detail-item-val">${ev.audience}</div>
+              </div>`
+                : ""
+            }
+            <div>
+              <div class="detail-item-label">${t("langLabel")}</div>
+              <div class="detail-item-val">${ev.language}</div>
+            </div>
+            <div>
+              <div class="detail-item-label">${t("orgLabel")}</div>
+              <div class="detail-item-val">${ev.organizer}</div>
+            </div>
+          </div>
+
+          <div class="info-card" style="margin-bottom:1.25rem;">
+            <p style="font-size:0.98rem;line-height:1.7;">${ev.details}</p>
+          </div>
+
+          ${
+            isComp
+              ? `
+            <div class="cards-grid" style="grid-template-columns:repeat(auto-fit, minmax(290px, 1fr));margin-bottom:1.25rem;">
+              <div class="info-card">
+                <h3 style="margin-bottom:0.75rem;">⚖️ ${t("judgesTitle")}</h3>
+                <ul style="padding-left:1.15rem;color:var(--text-muted);font-size:0.93rem;">
+                  ${(ev.judges || []).map((j) => `<li style="margin-bottom:0.4rem;">${j}</li>`).join("")}
+                </ul>
+              </div>
+
+              <div class="info-card">
+                <h3 style="margin-bottom:0.5rem;">📊 ${t("standingsTitle")}</h3>
+                <div class="standings-list">
+                  ${(ev.stats || [])
+                    .map(
+                      (st) => `
+                    <div class="standing-row">
+                      <div>
+                        <strong>${st.group}</strong>
+                        <div style="font-size:0.82rem;color:var(--text-muted);">${st.score}</div>
+                      </div>
+                      <span class="badge">${st.place}</span>
+                    </div>
+                  `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+              <button class="btn-primary" onclick="downloadResource('${ev.title} — Savollar', '${ev.questions_url}')">📄 ${t("dlQuestions")}</button>
+              <button class="btn-secondary" onclick="downloadResource('${ev.title} — Javoblar', '${ev.answers_url}')">✅ ${t("dlAnswers")}</button>
+            </div>
+          `
+              : ""
+          }
+        </section>
+      `;
+    }
+
+    function renderLibrary() {
+      const subjects = ["ALL", ...new Set(state.library.map((b) => b.subject))];
+      const items = state.library.filter((b) => {
+        const matchSub = state.libSubject === "ALL" || b.subject === state.libSubject;
+        const q = state.libSearch.toLowerCase();
+        const matchText = !q || b.title.toLowerCase().includes(q) || b.subject.toLowerCase().includes(q);
+        return matchSub && matchText;
+      });
+
+      return `
+        <section class="view-section">
+          <div class="page-header">
+            <h1 class="page-title">${t("navLibrary")}</h1>
+            <p class="page-subtitle">O'quv darsliklari, olimpiada qo'llanmalari va test to'plamlari</p>
+          </div>
+
+          <input
+            type="text"
+            class="search-input"
+            placeholder="${t("searchPlaceholder")}"
+            value="${state.libSearch}"
+            oninput="updateLibSearch(this.value)"
+          />
+
+          <div class="filter-bar">
+            ${subjects
+              .map(
+                (sub) => `
+              <button class="filter-btn ${state.libSubject === sub ? "active" : ""}" onclick="setLibSubject('${sub}')">
+                ${sub === "ALL" ? "Barcha fanlar" : sub}
+              </button>
+            `
+              )
+              .join("")}
+          </div>
+
+          <div class="cards-grid">
+            ${items
+              .map(
+                (item) => `
+              <div class="info-card" style="display:flex;flex-direction:column;justify-content:space-between;gap:1rem;">
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
+                    <span class="badge">${item.subject}</span>
+                    <span style="font-size:0.78rem;color:var(--text-muted);">${item.file_type} • ${item.file_size}</span>
+                  </div>
+                  <h3 style="font-size:1rem;line-height:1.4;">${item.title}</h3>
+                  <div style="font-size:0.84rem;color:var(--text-muted);margin-top:0.35rem;">Kurs: ${item.course}</div>
+                </div>
+                <button class="btn-primary" style="width:100%;justify-content:center;" onclick="downloadResource('${item.title}', '${item.file_url}')">
+                  ⬇️ ${t("downloadBtn")}
+                </button>
+              </div>
+            `
+              )
+              .join("")}
+          </div>
+        </section>
+      `;
+    }
+
+    function updateLibSearch(val) {
+      state.libSearch = val;
+      render();
+    }
+
+    function setLibSubject(sub) {
+      state.libSubject = sub;
+      render();
+    }
+
+    function downloadResource(title, url) {
+      if (url && url.startsWith("http")) {
+        window.open(url, "_blank");
+      } else {
+        showToast(`"${title}" yuklanmoqda...`);
+      }
+    }
+
+    function render() {
+      const container = document.getElementById("appMain");
+      if (state.view === "home") container.innerHTML = renderHome();
+      else if (state.view === "about") container.innerHTML = renderAbout();
+      else if (state.view === "group-detail") container.innerHTML = renderGroupDetail();
+      else if (state.view === "teacher-detail") container.innerHTML = renderTeacherDetail();
+      else if (state.view === "events") container.innerHTML = renderEvents();
+      else if (state.view === "event-detail") container.innerHTML = renderEventDetail();
+      else if (state.view === "library") container.innerHTML = renderLibrary();
+    }
+
+    // Boot
+    applyTheme();
+    applyLanguageLabels();
+    render();
+    loadFromSupabase();
+  </script>
+</body>
+</html>
